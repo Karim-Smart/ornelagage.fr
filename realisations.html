@@ -25,8 +25,8 @@ html { scroll-behavior: smooth; overflow-x: hidden; }
 body {
   font-family: 'Raleway', sans-serif;
   font-weight: 300;
-  color: #d4e8d0;
-  background: #050a05;
+  color: #2d3b2d;
+  background: #ffffff;
   overflow-x: hidden;
   line-height: 1.7;
   letter-spacing: 0.02em;
@@ -34,9 +34,9 @@ body {
 
 /* ========== SCROLLBAR ========== */
 ::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: #050a05; }
-::-webkit-scrollbar-thumb { background: #1a3a1a; border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: #39ff14; }
+::-webkit-scrollbar-track { background: #f5f5f5; }
+::-webkit-scrollbar-thumb { background: #a8c8a4; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #14532d; }
 
 /* ========== SVG NOISE OVERLAY ========== */
 body::before {
@@ -46,7 +46,7 @@ body::before {
   width: 100%; height: 100%;
   pointer-events: none;
   z-index: 9999;
-  opacity: 0.035;
+  opacity: 0.015;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-repeat: repeat;
   background-size: 200px 200px;
@@ -356,7 +356,7 @@ body::before {
 section {
   position: relative;
   z-index: 10;
-  padding: 6rem 2rem;
+  padding: 7rem 2rem;
 }
 .container {
   max-width: 1200px;
@@ -366,7 +366,7 @@ section {
 }
 .section-header {
   text-align: center;
-  margin-bottom: 4rem;
+  margin-bottom: 4.5rem;
 }
 .section-label {
   display: inline-block;
@@ -374,7 +374,7 @@ section {
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #39ff14;
+  color: #14532d;
   margin-bottom: 1rem;
   position: relative;
   padding: 0 2rem;
@@ -384,7 +384,7 @@ section {
   position: absolute;
   top: 50%;
   width: 30px; height: 1px;
-  background: #39ff1440;
+  background: #14532d40;
 }
 .section-label::before { left: -15px; }
 .section-label::after { right: -15px; }
@@ -392,17 +392,17 @@ section {
   font-family: 'Playfair Display', serif;
   font-size: clamp(2rem, 4vw, 3.2rem);
   font-weight: 700;
-  color: #e8f5e4;
+  color: #052e16;
   line-height: 1.2;
   margin-bottom: 1rem;
 }
 .section-title em {
   font-style: italic;
-  color: #39ff14;
-  text-shadow: 0 0 30px #39ff1420;
+  color: #14532d;
+  text-shadow: none;
 }
 .section-desc {
-  color: #8aaa86;
+  color: #4a6a4a;
   font-size: 1.05rem;
   max-width: 600px;
   margin: 0 auto;
@@ -418,42 +418,47 @@ section {
 }
 .filter-tab {
   padding: 0.6rem 1.5rem;
-  background: linear-gradient(135deg, #0f1f0f, #0a150a);
-  border: 1px solid #1a3a1a;
+  background: #ffffff;
+  border: 1px solid #d0e0d0;
   border-radius: 30px;
-  color: #8aaa86;
+  color: #4a6a4a;
   font-family: 'Raleway', sans-serif;
   font-size: 0.82rem;
   font-weight: 400;
   letter-spacing: 0.05em;
   cursor: pointer;
   transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
 }
 .filter-tab:hover {
-  border-color: #39ff1440;
-  color: #d4e8d0;
+  border-color: #14532d;
+  color: #052e16;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
 }
 .filter-tab.active {
-  border-color: #39ff14;
-  color: #39ff14;
-  background: linear-gradient(135deg, #39ff1418, #39ff1408);
-  box-shadow: 0 0 15px #39ff1415;
+  border-color: #14532d;
+  color: #ffffff;
+  background: linear-gradient(135deg, #14532d, #052e16);
+  box-shadow: 0 4px 15px rgba(20,83,45,0.3);
 }
 
 /* ========== GALLERY MASONRY ========== */
 .gallery-masonry {
   columns: 3;
-  column-gap: 1.5rem;
+  column-gap: 2rem;
 }
 .gallery-card {
   break-inside: avoid;
-  margin-bottom: 1.5rem;
+  margin-bottom: 2rem;
   position: relative;
   overflow: hidden;
-  border-radius: 20px;
-  border: 1px solid #1a3a1a;
+  border-radius: 16px;
+  border: none;
   cursor: pointer;
   transition: all 0.5s ease, opacity 0.4s ease, transform 0.4s ease;
+  background: #ffffff;
+  padding: 0.5rem;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
 }
 .gallery-card.card-hidden {
   opacity: 0;
@@ -472,29 +477,30 @@ section {
   visibility: visible;
   pointer-events: auto;
   height: auto;
-  margin-bottom: 1.5rem;
+  margin-bottom: 2rem;
 }
 .gallery-card:hover {
-  border-color: #39ff1430;
-  transform: scale(1.015);
-  box-shadow: 0 20px 60px #00000080, 0 0 30px #39ff1415, 0 0 15px #39ff1412;
+  transform: translateY(-5px) scale(1.01);
+  box-shadow: 0 16px 50px rgba(0,0,0,0.15);
 }
 .gallery-card img {
   width: 100%;
   display: block;
-  filter: brightness(0.65) saturate(0.9);
-  transition: all 0.6s ease;
+  border-radius: 12px;
+  filter: brightness(0.9) saturate(1);
+  transition: all 0.5s ease;
 }
 .gallery-card:hover img {
-  filter: brightness(0.85) saturate(1.15);
-  transform: scale(1.06);
+  filter: brightness(1) saturate(1.1);
+  transform: scale(1.04);
 }
 .gallery-card-overlay {
   position: absolute;
-  bottom: 0; left: 0;
-  width: 100%;
-  padding: 2.5rem 1.5rem 1.5rem;
-  background: linear-gradient(0deg, #050a05ee 0%, #050a0580 40%, transparent 100%);
+  bottom: 0.5rem; left: 0.5rem; right: 0.5rem;
+  width: auto;
+  padding: 2rem 1.2rem 1.2rem;
+  background: linear-gradient(0deg, rgba(5,10,5,0.88) 0%, rgba(5,10,5,0.5) 40%, transparent 100%);
+  border-radius: 0 0 12px 12px;
   opacity: 0;
   transform: translateY(10px);
   transition: all 0.4s ease;
@@ -511,22 +517,23 @@ section {
 }
 .gallery-card-overlay p {
   font-size: 0.8rem;
-  color: #6b8f71;
+  color: #a8c8a4;
 }
 .gallery-card-tag {
   position: absolute;
-  top: 1rem; left: 1rem;
+  top: 1.2rem; left: 1.2rem;
   padding: 0.3rem 0.8rem;
-  background: #050a05cc;
-  border: 1px solid #39ff1430;
+  background: rgba(255,255,255,0.92);
+  border: 1px solid #d0e0d0;
   border-radius: 20px;
   font-size: 0.7rem;
-  color: #39ff14;
+  color: #14532d;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   font-weight: 500;
   opacity: 0;
   transition: opacity 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
 }
 .gallery-card:hover .gallery-card-tag {
   opacity: 1;
@@ -548,13 +555,13 @@ section {
   text-align: center;
   margin-bottom: 1.5rem;
   font-size: 0.9rem;
-  color: #8aaa86;
+  color: #4a6a4a;
   font-weight: 400;
   letter-spacing: 0.05em;
   transition: opacity 0.3s ease;
 }
 .gallery-count span {
-  color: #39ff14;
+  color: #14532d;
   font-weight: 600;
 }
 
@@ -563,7 +570,7 @@ section {
   text-align: center;
   margin-bottom: 2.5rem;
   font-size: 0.95rem;
-  color: #6b8f71;
+  color: #5a7a5a;
   font-style: italic;
   min-height: 1.5em;
   transition: opacity 0.4s ease;
@@ -690,7 +697,7 @@ section {
 
 /* ========== CTA SECTION ========== */
 .cta-section {
-  background: linear-gradient(180deg, #050a05 0%, #0a1a0a 50%, #050a05 100%);
+  background: #ffffff;
   text-align: center;
 }
 .cta-box {
@@ -698,20 +705,18 @@ section {
   margin: 0 auto;
   padding: 3rem;
   border-radius: 24px;
-  background:
-    repeating-linear-gradient(85deg, #0f1f0f 0px, #0f1f0f 1px, transparent 1px, transparent 8px),
-    repeating-linear-gradient(87deg, #0a180a 0px, #0a180a 1px, transparent 1px, transparent 12px),
-    linear-gradient(135deg, #0d1d0d, #0a150a);
-  border: 1px solid #1a3a1a;
+  background: linear-gradient(135deg, #052e16, #14532d);
+  border: none;
   position: relative;
   overflow: hidden;
+  box-shadow: 0 12px 50px rgba(5,46,22,0.25);
 }
 .cta-box::before {
   content: '';
   position: absolute;
   top: -50%; left: -50%;
   width: 200%; height: 200%;
-  background: radial-gradient(circle at 50% 50%, #39ff1406 0%, transparent 50%);
+  background: radial-gradient(circle at 50% 50%, #39ff1408 0%, transparent 50%);
   pointer-events: none;
 }
 .cta-box h2 {
@@ -725,7 +730,7 @@ section {
 }
 .cta-box h2 em { color: #39ff14; font-style: italic; }
 .cta-box p {
-  color: #8aaa86;
+  color: #a8c8a4;
   font-size: 1rem;
   margin-bottom: 2rem;
   position: relative;
@@ -943,12 +948,12 @@ section {
 <!-- Wave divider -->
 <div class="wave-divider">
   <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
-    <path fill="#050a05" d="M0,60 L0,20 Q180,0 360,20 T720,20 T1080,20 T1440,20 L1440,60 Z"/>
+    <path fill="#f0f7f0" d="M0,60 L0,20 Q180,0 360,20 T720,20 T1080,20 T1440,20 L1440,60 Z"/>
   </svg>
 </div>
 
 <!-- ============ GALLERY ============ -->
-<section class="gallery-section" style="background: linear-gradient(180deg, #050a05 0%, #0a1a0a 50%, #050a05 100%);">
+<section class="gallery-section" style="background: #f0f7f0;">
   <div class="container">
 
     <!-- Filter tabs -->
@@ -1066,7 +1071,7 @@ section {
 <!-- Wave divider -->
 <div class="wave-divider">
   <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
-    <path fill="#0a1a0a" d="M0,0 L0,40 Q180,60 360,40 T720,40 T1080,40 T1440,40 L1440,0 Z"/>
+    <path fill="#ffffff" d="M0,0 L0,40 Q180,60 360,40 T720,40 T1080,40 T1440,40 L1440,0 Z"/>
   </svg>
 </div>
 
