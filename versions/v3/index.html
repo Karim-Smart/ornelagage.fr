@@ -1,0 +1,1763 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ORN'ELAGAGE — Arboriste Expert | Flers (61) Normandie</title>
+<meta name="description" content="ORN'ELAGAGE, spécialiste élagage, abattage et entretien d'espaces verts à Flers (61) en Normandie. Plus de 30 ans d'expérience.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================
+   RESET & BASE
+   ============================================ */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --black: #000000;
+  --green: #00ff66;
+  --green-dark: #00cc52;
+  --white: #f0f0f0;
+  --raw-white: #ffffff;
+  --grey: #1a1a1a;
+  --grey-mid: #2a2a2a;
+  --mono: 'Space Mono', monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--mono);
+  background: var(--black);
+  color: var(--white);
+  overflow-x: hidden;
+  cursor: default;
+  line-height: 1.5;
+}
+
+a {
+  color: var(--green);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+a:hover {
+  color: var(--raw-white);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ============================================
+   NOISE OVERLAY
+   ============================================ */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+}
+
+/* ============================================
+   SCROLL REVEAL
+   ============================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-80px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(80px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ============================================
+   NAVIGATION
+   ============================================ */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 3px solid var(--green);
+  padding: 0;
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 12px 30px;
+}
+
+.nav-logo {
+  height: 44px;
+  width: auto;
+  filter: brightness(0) invert(1);
+}
+
+.nav-logo-text {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--green);
+  letter-spacing: -1px;
+  text-transform: uppercase;
+}
+
+.nav-links {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--white);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  transition: all 0.25s;
+}
+
+.nav-links a:hover {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.nav-cta {
+  background: var(--green) !important;
+  color: var(--black) !important;
+  font-weight: 700;
+  border: 1px solid var(--green) !important;
+}
+
+.nav-cta:hover {
+  background: var(--raw-white) !important;
+  color: var(--black) !important;
+}
+
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 8px;
+}
+
+.nav-hamburger span {
+  display: block;
+  width: 28px;
+  height: 2px;
+  background: var(--green);
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+/* ============================================
+   HERO SECTION
+   ============================================ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-end;
+  padding: 0;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%) contrast(1.4) brightness(0.4);
+}
+
+.hero-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--green);
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+}
+
+.hero-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.8) 70%, rgba(0,0,0,1) 100%);
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 40px 80px;
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.hero-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--green);
+  border: 1px solid var(--green);
+  padding: 6px 16px;
+  margin-bottom: 30px;
+}
+
+.hero-title {
+  font-family: var(--mono);
+  font-size: clamp(3.5rem, 10vw, 9rem);
+  font-weight: 700;
+  line-height: 0.9;
+  color: var(--raw-white);
+  text-transform: uppercase;
+  letter-spacing: -4px;
+  margin-bottom: 30px;
+  margin-left: -6px;
+}
+
+.hero-title span {
+  color: var(--green);
+  display: block;
+  font-size: 0.35em;
+  letter-spacing: 8px;
+  line-height: 2;
+  margin-top: 10px;
+}
+
+.hero-sub {
+  font-size: 0.85rem;
+  max-width: 500px;
+  color: rgba(240, 240, 240, 0.7);
+  line-height: 1.8;
+  border-left: 4px solid var(--green);
+  padding-left: 20px;
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 20px;
+  right: 40px;
+  z-index: 2;
+  writing-mode: vertical-rl;
+  font-size: 0.65rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--green);
+  animation: pulse-down 2s infinite;
+}
+
+@keyframes pulse-down {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(10px); opacity: 0.5; }
+}
+
+/* Giant background number decoration */
+.hero-deco {
+  position: absolute;
+  top: 50%;
+  right: -60px;
+  transform: translateY(-50%);
+  font-size: 28vw;
+  font-weight: 700;
+  color: rgba(0, 255, 102, 0.04);
+  z-index: 1;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ============================================
+   MARQUEE
+   ============================================ */
+.marquee-section {
+  border-top: 3px solid var(--green);
+  border-bottom: 3px solid var(--green);
+  padding: 18px 0;
+  overflow: hidden;
+  background: var(--green);
+  position: relative;
+  z-index: 10;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 25s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.marquee-item {
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--black);
+  white-space: nowrap;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.marquee-item::after {
+  content: '//';
+  font-weight: 400;
+  opacity: 0.4;
+}
+
+@keyframes marquee-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ============================================
+   ABOUT SECTION
+   ============================================ */
+.about {
+  padding: 120px 40px;
+  max-width: 1600px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+  position: relative;
+}
+
+.about-left {
+  position: relative;
+}
+
+.about-number {
+  font-size: 12rem;
+  font-weight: 700;
+  color: var(--green);
+  line-height: 0.85;
+  letter-spacing: -8px;
+}
+
+.about-number-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  color: rgba(240, 240, 240, 0.5);
+  margin-top: 10px;
+}
+
+.about-img-wrapper {
+  position: relative;
+  margin-top: 60px;
+  border: 3px solid var(--green);
+  overflow: hidden;
+}
+
+.about-img-wrapper img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  filter: grayscale(100%) contrast(1.3) brightness(0.6);
+  transition: transform 0.6s;
+}
+
+.about-img-wrapper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--green);
+  mix-blend-mode: multiply;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.about-img-wrapper:hover img {
+  transform: scale(1.05);
+}
+
+.about-right {
+  padding-top: 40px;
+}
+
+.section-label {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 5px;
+  color: var(--green);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.section-label::before {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 2px;
+  background: var(--green);
+}
+
+.about-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -2px;
+  line-height: 1.1;
+  margin-bottom: 30px;
+  color: var(--raw-white);
+}
+
+.about-text {
+  font-size: 0.82rem;
+  line-height: 1.9;
+  color: rgba(240, 240, 240, 0.65);
+  margin-bottom: 20px;
+}
+
+.about-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  margin-top: 50px;
+  border: 2px solid var(--grey-mid);
+}
+
+.stat-box {
+  padding: 30px;
+  border: 1px solid var(--grey-mid);
+}
+
+.stat-num {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--green);
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: rgba(240, 240, 240, 0.5);
+  margin-top: 8px;
+}
+
+/* ============================================
+   SERVICES SECTION
+   ============================================ */
+.services {
+  padding: 120px 40px;
+  background: var(--grey);
+  position: relative;
+}
+
+.services::before {
+  content: 'SERVICES';
+  position: absolute;
+  top: -30px;
+  left: 40px;
+  font-size: 10rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.02);
+  letter-spacing: -5px;
+  pointer-events: none;
+  user-select: none;
+}
+
+.services-inner {
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.services-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 80px;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.services-title {
+  font-size: 3.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -3px;
+  line-height: 1;
+}
+
+.services-title em {
+  font-style: normal;
+  color: var(--green);
+}
+
+.services-sub {
+  font-size: 0.75rem;
+  color: rgba(240, 240, 240, 0.5);
+  max-width: 350px;
+  text-align: right;
+  line-height: 1.7;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+}
+
+.service-card {
+  border: 1px solid var(--grey-mid);
+  padding: 40px 30px;
+  position: relative;
+  transition: all 0.4s;
+  overflow: hidden;
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--green);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s;
+}
+
+.service-card:hover {
+  background: var(--grey-mid);
+}
+
+.service-card:hover::before {
+  transform: scaleX(1);
+}
+
+.service-idx {
+  font-size: 0.65rem;
+  color: var(--green);
+  letter-spacing: 2px;
+  margin-bottom: 30px;
+}
+
+.service-icon {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  display: block;
+  width: 50px;
+  height: 50px;
+  border: 2px solid var(--green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--green);
+}
+
+.service-name {
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+  color: var(--raw-white);
+}
+
+.service-desc {
+  font-size: 0.72rem;
+  line-height: 1.8;
+  color: rgba(240, 240, 240, 0.5);
+}
+
+/* Featured service — spans 2 cols with image */
+.service-featured {
+  grid-column: span 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  padding: 0;
+  border: 1px solid var(--grey-mid);
+}
+
+.service-featured-img {
+  position: relative;
+  overflow: hidden;
+  min-height: 300px;
+}
+
+.service-featured-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%) contrast(1.3) brightness(0.5);
+}
+
+.service-featured-img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--green);
+  mix-blend-mode: multiply;
+  opacity: 0.35;
+}
+
+.service-featured-content {
+  padding: 50px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* ============================================
+   GALLERY / WORK SECTION
+   ============================================ */
+.work {
+  padding: 120px 40px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.work-header {
+  margin-bottom: 60px;
+}
+
+.work-title {
+  font-size: 3rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -3px;
+  line-height: 1;
+  margin-bottom: 15px;
+}
+
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: auto;
+  gap: 4px;
+}
+
+.work-item {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid transparent;
+  transition: border-color 0.3s;
+}
+
+.work-item:hover {
+  border-color: var(--green);
+}
+
+.work-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%) contrast(1.2) brightness(0.5);
+  transition: transform 0.6s, filter 0.6s;
+}
+
+.work-item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--green);
+  mix-blend-mode: multiply;
+  opacity: 0.3;
+  transition: opacity 0.4s;
+}
+
+.work-item:hover img {
+  transform: scale(1.08);
+  filter: grayscale(80%) contrast(1.1) brightness(0.6);
+}
+
+.work-item:hover::after {
+  opacity: 0.15;
+}
+
+.work-item-label {
+  position: absolute;
+  bottom: 15px;
+  left: 15px;
+  z-index: 2;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--green);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.3s;
+}
+
+.work-item:hover .work-item-label {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Grid layout for items */
+.w-1 { grid-column: 1 / 8; grid-row: 1; min-height: 400px; }
+.w-2 { grid-column: 8 / 13; grid-row: 1; min-height: 400px; }
+.w-3 { grid-column: 1 / 5; grid-row: 2; min-height: 300px; }
+.w-4 { grid-column: 5 / 9; grid-row: 2; min-height: 300px; }
+.w-5 { grid-column: 9 / 13; grid-row: 2; min-height: 300px; }
+
+/* ============================================
+   ZONES SECTION
+   ============================================ */
+.zones {
+  padding: 120px 40px;
+  background: var(--grey);
+  position: relative;
+  overflow: hidden;
+}
+
+.zones::after {
+  content: 'NORMANDIE';
+  position: absolute;
+  bottom: -40px;
+  right: -20px;
+  font-size: 12rem;
+  font-weight: 700;
+  color: rgba(0, 255, 102, 0.03);
+  letter-spacing: -5px;
+  pointer-events: none;
+  user-select: none;
+}
+
+.zones-inner {
+  max-width: 1600px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+}
+
+.zones-left {
+  position: relative;
+}
+
+.zones-title {
+  font-size: 3rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -2px;
+  line-height: 1;
+  margin-bottom: 30px;
+}
+
+.zones-text {
+  font-size: 0.8rem;
+  color: rgba(240, 240, 240, 0.6);
+  line-height: 1.8;
+  margin-bottom: 40px;
+}
+
+.zone-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.zone-tag {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  padding: 10px 18px;
+  border: 1px solid var(--grey-mid);
+  color: rgba(240, 240, 240, 0.6);
+  transition: all 0.3s;
+  cursor: default;
+}
+
+.zone-tag:hover {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.zone-tag.zone-hq {
+  border-color: var(--green);
+  color: var(--green);
+  background: rgba(0, 255, 102, 0.08);
+}
+
+.zones-right {
+  position: relative;
+}
+
+.map-wrapper {
+  width: 100%;
+  height: 450px;
+  border: 3px solid var(--green);
+  position: relative;
+  overflow: hidden;
+}
+
+.map-wrapper iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  filter: invert(0.92) hue-rotate(180deg) saturate(0.3) contrast(1.1);
+}
+
+.map-overlay-label {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: var(--black);
+  border: 1px solid var(--green);
+  color: var(--green);
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  padding: 6px 12px;
+  z-index: 5;
+}
+
+/* ============================================
+   CONTACT SECTION
+   ============================================ */
+.contact {
+  padding: 120px 40px;
+  max-width: 1600px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  position: relative;
+}
+
+.contact-left {}
+
+.contact-title {
+  font-size: 3.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -3px;
+  line-height: 1;
+  margin-bottom: 40px;
+}
+
+.contact-title em {
+  font-style: normal;
+  color: var(--green);
+}
+
+.contact-info-block {
+  margin-bottom: 30px;
+  padding-left: 20px;
+  border-left: 3px solid var(--grey-mid);
+}
+
+.contact-info-label {
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  color: var(--green);
+  margin-bottom: 8px;
+}
+
+.contact-info-value {
+  font-size: 0.85rem;
+  color: rgba(240, 240, 240, 0.7);
+  line-height: 1.7;
+}
+
+.contact-info-value a {
+  color: var(--raw-white);
+  border-bottom: 1px solid var(--green);
+  padding-bottom: 2px;
+}
+
+.contact-info-value a:hover {
+  color: var(--green);
+}
+
+.contact-socials {
+  margin-top: 40px;
+  display: flex;
+  gap: 12px;
+}
+
+.social-link {
+  width: 48px;
+  height: 48px;
+  border: 2px solid var(--grey-mid);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  transition: all 0.3s;
+}
+
+.social-link:hover {
+  border-color: var(--green);
+  background: var(--green);
+  color: var(--black);
+}
+
+.contact-right {}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.form-group {
+  position: relative;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid var(--grey-mid);
+  padding: 20px 0;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--white);
+  outline: none;
+  transition: border-color 0.3s;
+  resize: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-bottom-color: var(--green);
+}
+
+.form-group label {
+  position: absolute;
+  top: 20px;
+  left: 0;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: rgba(240, 240, 240, 0.3);
+  pointer-events: none;
+  transition: all 0.3s;
+}
+
+.form-group input:focus + label,
+.form-group input:not(:placeholder-shown) + label,
+.form-group textarea:focus + label,
+.form-group textarea:not(:placeholder-shown) + label {
+  top: 2px;
+  font-size: 0.55rem;
+  color: var(--green);
+}
+
+.form-group select option {
+  background: var(--black);
+  color: var(--white);
+}
+
+.form-submit {
+  margin-top: 40px;
+  align-self: flex-start;
+  background: var(--green);
+  color: var(--black);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  padding: 18px 50px;
+  border: 3px solid var(--green);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.form-submit:hover {
+  background: transparent;
+  color: var(--green);
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+footer {
+  border-top: 3px solid var(--green);
+  padding: 60px 40px;
+  background: var(--grey);
+}
+
+.footer-inner {
+  max-width: 1600px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 60px;
+}
+
+.footer-brand {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--green);
+  text-transform: uppercase;
+  letter-spacing: -1px;
+  margin-bottom: 15px;
+}
+
+.footer-desc {
+  font-size: 0.72rem;
+  color: rgba(240, 240, 240, 0.4);
+  line-height: 1.8;
+  max-width: 320px;
+}
+
+.footer-col-title {
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  color: var(--green);
+  margin-bottom: 20px;
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-links a {
+  font-size: 0.72rem;
+  color: rgba(240, 240, 240, 0.5);
+  transition: color 0.2s;
+}
+
+.footer-links a:hover {
+  color: var(--green);
+}
+
+.footer-bottom {
+  max-width: 1600px;
+  margin: 40px auto 0;
+  padding-top: 30px;
+  border-top: 1px solid var(--grey-mid);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.65rem;
+  color: rgba(240, 240, 240, 0.3);
+  letter-spacing: 1px;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 1100px) {
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .service-featured {
+    grid-column: span 2;
+  }
+
+  .footer-inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 850px) {
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.97);
+    flex-direction: column;
+    padding: 20px 30px;
+    border-bottom: 3px solid var(--green);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-hamburger {
+    display: flex;
+  }
+
+  .hero-title {
+    letter-spacing: -2px;
+  }
+
+  .hero-deco {
+    display: none;
+  }
+
+  .about {
+    grid-template-columns: 1fr;
+    gap: 50px;
+    padding: 80px 25px;
+  }
+
+  .about-number {
+    font-size: 7rem;
+  }
+
+  .services {
+    padding: 80px 25px;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service-featured {
+    grid-column: span 1;
+    grid-template-columns: 1fr;
+  }
+
+  .service-featured-img {
+    min-height: 200px;
+  }
+
+  .work {
+    padding: 80px 25px;
+  }
+
+  .work-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .w-1, .w-2, .w-3, .w-4, .w-5 {
+    grid-column: auto;
+    grid-row: auto;
+    min-height: 220px;
+  }
+
+  .zones-inner {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+
+  .zones {
+    padding: 80px 25px;
+  }
+
+  .contact {
+    grid-template-columns: 1fr;
+    gap: 50px;
+    padding: 80px 25px;
+  }
+
+  .contact-title {
+    font-size: 2.5rem;
+  }
+
+  footer {
+    padding: 40px 25px;
+  }
+
+  .footer-inner {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 500px) {
+  .hero-content {
+    padding: 0 20px 50px;
+  }
+
+  .hero-title {
+    font-size: 2.8rem;
+    letter-spacing: -1px;
+  }
+
+  .services-title, .work-title, .zones-title {
+    font-size: 2rem;
+  }
+
+  .about-number {
+    font-size: 5rem;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ========================================
+     NAVIGATION
+     ======================================== -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo-text">ORN'<span style="color: var(--raw-white);">ELAGAGE</span></a>
+    <button class="nav-hamburger" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">A propos</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#work">Réalisations</a></li>
+      <li><a href="#zones">Zones</a></li>
+      <li><a href="articles.html">Articles</a></li>
+      <li><a href="#contact" class="nav-cta">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ========================================
+     HERO
+     ======================================== -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <img src="../../assets/images/hero.jpg" alt="Arboriste professionnel en intervention">
+  </div>
+  <div class="hero-deco">30+</div>
+  <div class="hero-content">
+    <div class="hero-tag">Arboriste expert &mdash; Flers (61)</div>
+    <h1 class="hero-title">
+      ORN'ELAGAGE
+      <span>L'arbre, notre m&eacute;tier depuis 30 ans</span>
+    </h1>
+    <p class="hero-sub">
+      Sp&eacute;cialistes de l'&eacute;lagage, l'abattage et l'entretien d'espaces verts en Normandie. SAS &agrave; votre service dans tout l'Orne et au-del&agrave;.
+    </p>
+  </div>
+  <div class="hero-scroll">&darr; D&eacute;couvrir</div>
+</section>
+
+<!-- ========================================
+     MARQUEE
+     ======================================== -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item">&Eacute;lagage</span>
+    <span class="marquee-item">Abattage</span>
+    <span class="marquee-item">Taille de haies</span>
+    <span class="marquee-item">D&eacute;broussaillage</span>
+    <span class="marquee-item">Broyage</span>
+    <span class="marquee-item">Entretien de jardins</span>
+    <span class="marquee-item">&Eacute;vacuation d&eacute;chets verts</span>
+    <span class="marquee-item">Entretien de terrains</span>
+    <!-- duplicate for seamless loop -->
+    <span class="marquee-item">&Eacute;lagage</span>
+    <span class="marquee-item">Abattage</span>
+    <span class="marquee-item">Taille de haies</span>
+    <span class="marquee-item">D&eacute;broussaillage</span>
+    <span class="marquee-item">Broyage</span>
+    <span class="marquee-item">Entretien de jardins</span>
+    <span class="marquee-item">&Eacute;vacuation d&eacute;chets verts</span>
+    <span class="marquee-item">Entretien de terrains</span>
+  </div>
+</div>
+
+<!-- ========================================
+     ABOUT
+     ======================================== -->
+<section class="about" id="about">
+  <div class="about-left reveal-left">
+    <div class="about-number">30+</div>
+    <div class="about-number-label">Ann&eacute;es d'exp&eacute;rience</div>
+    <div class="about-img-wrapper">
+      <img src="../../assets/images/arbre1.jpg" alt="Arbre majestueux entretenu par ORN'ELAGAGE">
+    </div>
+  </div>
+  <div class="about-right reveal-right">
+    <div class="section-label">Qui sommes-nous</div>
+    <h2 class="about-title">Le savoir-faire<br>au service<br>de <span style="color: var(--green);">la nature</span></h2>
+    <p class="about-text">
+      ORN'ELAGAGE (SAS) est une entreprise sp&eacute;cialis&eacute;e dans l'&eacute;lagage, l'abattage et l'entretien des espaces verts. Install&eacute;s &agrave; Flers dans l'Orne (61), nous intervenons dans toute la Normandie avec plus de 30 ans d'exp&eacute;rience terrain.
+    </p>
+    <p class="about-text">
+      Notre &eacute;quipe de professionnels qualifi&eacute;s met son expertise au service des particuliers, des collectivit&eacute;s et des entreprises. S&eacute;curit&eacute;, respect de l'arbre et propret&eacute; du chantier sont nos engagements.
+    </p>
+    <div class="about-stats">
+      <div class="stat-box">
+        <div class="stat-num">30+</div>
+        <div class="stat-label">Ans d'exp&eacute;rience</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">11+</div>
+        <div class="stat-label">Communes desservies</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">8</div>
+        <div class="stat-label">Services propos&eacute;s</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">SAS</div>
+        <div class="stat-label">Structure juridique</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================
+     SERVICES
+     ======================================== -->
+<section class="services" id="services">
+  <div class="services-inner">
+    <div class="services-header reveal">
+      <h2 class="services-title">Nos <em>services</em></h2>
+      <p class="services-sub">
+        De la taille douce &agrave; l'abattage technique, nous couvrons l'ensemble des besoins en arboriculture et entretien paysager.
+      </p>
+    </div>
+
+    <div class="services-grid">
+      <!-- Featured service: Elagage -->
+      <div class="service-featured reveal">
+        <div class="service-featured-img">
+          <img src="../../assets/images/elagage1.jpg" alt="Élagage professionnel">
+        </div>
+        <div class="service-featured-content">
+          <div class="service-idx">01 //</div>
+          <div class="service-name" style="font-size: 1.4rem; margin-bottom: 20px;">&Eacute;lagage &amp; &Eacute;mondage</div>
+          <div class="service-desc" style="font-size: 0.78rem;">
+            Taille raisonn&eacute;e et &eacute;mondage dans le respect de la physiologie de l'arbre. Intervention en hauteur s&eacute;curis&eacute;e par grimpe ou nacelle. R&eacute;duction de couronne, &eacute;claircie, taille de formation.
+          </div>
+        </div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-idx">02 //</div>
+        <div class="service-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 22h20L12 2z"/></svg>
+        </div>
+        <div class="service-name">Abattage d'arbres</div>
+        <div class="service-desc">Abattage contr&ocirc;l&eacute; ou par d&eacute;montage. Gestion des arbres dangereux, malades ou g&ecirc;nants en toute s&eacute;curit&eacute;.</div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-idx">03 //</div>
+        <div class="service-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18"/><line x1="3" y1="9" x2="21" y2="9"/></svg>
+        </div>
+        <div class="service-name">Taille de haies</div>
+        <div class="service-desc">Taille de haies de toutes essences et hauteurs. Mise en forme, r&eacute;duction et entretien r&eacute;gulier.</div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-idx">04 //</div>
+        <div class="service-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <div class="service-name">D&eacute;broussaillage</div>
+        <div class="service-desc">Nettoyage de parcelles, d&eacute;broussaillage m&eacute;canique et manuel. Pr&eacute;vention incendie et remise en &eacute;tat de terrains.</div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-idx">05 //</div>
+        <div class="service-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+        </div>
+        <div class="service-name">Entretien de jardins</div>
+        <div class="service-desc">Tonte, d&eacute;sherbage, entretien des massifs et des espaces verts. Contrats annuels pour particuliers et professionnels.</div>
+      </div>
+
+      <!-- Featured service: Broyage -->
+      <div class="service-featured reveal">
+        <div class="service-featured-content">
+          <div class="service-idx">06 //</div>
+          <div class="service-name" style="font-size: 1.4rem; margin-bottom: 20px;">Broyage &amp; &Eacute;vacuation</div>
+          <div class="service-desc" style="font-size: 0.78rem;">
+            Broyage des branches sur place avec mise &agrave; disposition du broyat. &Eacute;vacuation compl&egrave;te des d&eacute;chets verts vers les fili&egrave;res de valorisation agr&eacute;&eacute;es.
+          </div>
+        </div>
+        <div class="service-featured-img">
+          <img src="../../assets/images/debroussaillage.jpg" alt="Broyage de branches">
+        </div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-idx">07 //</div>
+        <div class="service-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+        </div>
+        <div class="service-name">&Eacute;vacuation d&eacute;chets verts</div>
+        <div class="service-desc">Collecte et &eacute;vacuation de l'ensemble des d&eacute;chets v&eacute;g&eacute;taux issus de nos interventions.</div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-idx">08 //</div>
+        <div class="service-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="service-name">Entretien de terrains</div>
+        <div class="service-desc">Entretien de terrains agricoles, industriels et communaux. Gestion compl&egrave;te des espaces ext&eacute;rieurs.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================
+     WORK / GALLERY
+     ======================================== -->
+<section class="work" id="work">
+  <div class="work-header reveal">
+    <div class="section-label">R&eacute;alisations</div>
+    <h2 class="work-title">Notre <span style="color: var(--green);">terrain</span></h2>
+  </div>
+  <div class="work-grid">
+    <div class="work-item w-1 reveal">
+      <img src="../../assets/images/elagage1.jpg" alt="Chantier d'élagage">
+      <span class="work-item-label">&Eacute;lagage</span>
+    </div>
+    <div class="work-item w-2 reveal">
+      <img src="../../assets/images/foret1.jpg" alt="Intervention en forêt">
+      <span class="work-item-label">For&ecirc;t</span>
+    </div>
+    <div class="work-item w-3 reveal">
+      <img src="../../assets/images/entretien1.jpg" alt="Entretien de jardin">
+      <span class="work-item-label">Entretien</span>
+    </div>
+    <div class="work-item w-4 reveal">
+      <img src="../../assets/images/jardin1.jpg" alt="Jardin paysager">
+      <span class="work-item-label">Jardins</span>
+    </div>
+    <div class="work-item w-5 reveal">
+      <img src="../../assets/images/nature1.jpg" alt="Nature normande">
+      <span class="work-item-label">Nature</span>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================
+     SECOND MARQUEE (inverted)
+     ======================================== -->
+<div class="marquee-section" style="background: var(--black); border-color: var(--grey-mid);">
+  <div class="marquee-track" style="animation-direction: reverse; animation-duration: 30s;">
+    <span class="marquee-item" style="color: var(--green);">Flers</span>
+    <span class="marquee-item" style="color: var(--green);">Cond&eacute;-en-Normandie</span>
+    <span class="marquee-item" style="color: var(--green);">Vire-Normandie</span>
+    <span class="marquee-item" style="color: var(--green);">Bagnoles-de-l'Orne</span>
+    <span class="marquee-item" style="color: var(--green);">S&eacute;es</span>
+    <span class="marquee-item" style="color: var(--green);">Domfront en Poiraie</span>
+    <span class="marquee-item" style="color: var(--green);">Mayenne</span>
+    <span class="marquee-item" style="color: var(--green);">Mortain-Bocage</span>
+    <span class="marquee-item" style="color: var(--green);">Barenton</span>
+    <span class="marquee-item" style="color: var(--green);">Saint-L&ocirc;</span>
+    <span class="marquee-item" style="color: var(--green);">Argentan</span>
+    <!-- duplicate -->
+    <span class="marquee-item" style="color: var(--green);">Flers</span>
+    <span class="marquee-item" style="color: var(--green);">Cond&eacute;-en-Normandie</span>
+    <span class="marquee-item" style="color: var(--green);">Vire-Normandie</span>
+    <span class="marquee-item" style="color: var(--green);">Bagnoles-de-l'Orne</span>
+    <span class="marquee-item" style="color: var(--green);">S&eacute;es</span>
+    <span class="marquee-item" style="color: var(--green);">Domfront en Poiraie</span>
+    <span class="marquee-item" style="color: var(--green);">Mayenne</span>
+    <span class="marquee-item" style="color: var(--green);">Mortain-Bocage</span>
+    <span class="marquee-item" style="color: var(--green);">Barenton</span>
+    <span class="marquee-item" style="color: var(--green);">Saint-L&ocirc;</span>
+    <span class="marquee-item" style="color: var(--green);">Argentan</span>
+  </div>
+</div>
+
+<!-- ========================================
+     ZONES D'INTERVENTION
+     ======================================== -->
+<section class="zones" id="zones">
+  <div class="zones-inner">
+    <div class="zones-left reveal-left">
+      <div class="section-label">Zones d'intervention</div>
+      <h2 class="zones-title">Toute la <span style="color: var(--green);">Normandie</span></h2>
+      <p class="zones-text">
+        Bas&eacute;s &agrave; Flers (61), nous intervenons dans un large rayon couvrant l'Orne, le Calvados, la Manche et la Mayenne. D&eacute;placement gratuit pour devis sur l'ensemble de nos zones.
+      </p>
+      <div class="zone-list">
+        <span class="zone-tag zone-hq">Flers (si&egrave;ge)</span>
+        <span class="zone-tag">Cond&eacute;-en-Normandie</span>
+        <span class="zone-tag">Vire-Normandie</span>
+        <span class="zone-tag">Bagnoles-de-l'Orne</span>
+        <span class="zone-tag">S&eacute;es</span>
+        <span class="zone-tag">Domfront en Poiraie</span>
+        <span class="zone-tag">Mayenne</span>
+        <span class="zone-tag">Mortain-Bocage</span>
+        <span class="zone-tag">Barenton</span>
+        <span class="zone-tag">Saint-L&ocirc;</span>
+        <span class="zone-tag">Argentan</span>
+      </div>
+    </div>
+    <div class="zones-right reveal-right">
+      <div class="map-wrapper">
+        <span class="map-overlay-label">// Localisation</span>
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2612.5!2d-0.5742!3d48.7487!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x480e9a1a1a1a1a1a%3A0x1234567890abcdef!2sZA%20Les%20Coudrettes%2C%2061100%20Flers!5e0!3m2!1sfr!2sfr!4v1700000000000!5m2!1sfr!2sfr"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Localisation ORN'ELAGAGE Flers">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================
+     CONTACT
+     ======================================== -->
+<section class="contact" id="contact">
+  <div class="contact-left reveal-left">
+    <div class="section-label">Contact</div>
+    <h2 class="contact-title">Parlons de <em>votre projet</em></h2>
+
+    <div class="contact-info-block">
+      <div class="contact-info-label">T&eacute;l&eacute;phone</div>
+      <div class="contact-info-value">
+        <a href="tel:0233655586">02 33 65 55 86</a>
+      </div>
+    </div>
+
+    <div class="contact-info-block">
+      <div class="contact-info-label">Email</div>
+      <div class="contact-info-value">
+        <a href="mailto:ornelagage@gmail.com">ornelagage@gmail.com</a>
+      </div>
+    </div>
+
+    <div class="contact-info-block">
+      <div class="contact-info-label">Adresse</div>
+      <div class="contact-info-value">
+        ZA Les Coudrettes<br>
+        364 Rue Ren&eacute; Prieur<br>
+        61100 Flers
+      </div>
+    </div>
+
+    <div class="contact-info-block">
+      <div class="contact-info-label">Horaires</div>
+      <div class="contact-info-value">
+        Lun &ndash; Ven : 09h&ndash;12h / 13h30&ndash;17h30
+      </div>
+    </div>
+
+    <div class="contact-socials">
+      <a href="https://www.facebook.com/Ornelagage" target="_blank" rel="noopener" class="social-link" aria-label="Facebook">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="contact-right reveal-right">
+    <form class="contact-form" id="contactForm">
+      <div class="form-group">
+        <input type="text" id="fname" name="name" placeholder=" " required>
+        <label for="fname">Nom complet</label>
+      </div>
+      <div class="form-group">
+        <input type="email" id="femail" name="email" placeholder=" " required>
+        <label for="femail">Email</label>
+      </div>
+      <div class="form-group">
+        <input type="tel" id="fphone" name="phone" placeholder=" ">
+        <label for="fphone">T&eacute;l&eacute;phone</label>
+      </div>
+      <div class="form-group">
+        <select id="fservice" name="service" required>
+          <option value="" disabled selected>Service souhait&eacute;</option>
+          <option value="elagage">&Eacute;lagage &amp; &Eacute;mondage</option>
+          <option value="abattage">Abattage d'arbres</option>
+          <option value="haies">Taille de haies</option>
+          <option value="debroussaillage">D&eacute;broussaillage</option>
+          <option value="entretien-jardins">Entretien de jardins</option>
+          <option value="broyage">Broyage</option>
+          <option value="evacuation">&Eacute;vacuation d&eacute;chets verts</option>
+          <option value="entretien-terrains">Entretien de terrains</option>
+          <option value="autre">Autre</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <textarea id="fmessage" name="message" rows="4" placeholder=" " required></textarea>
+        <label for="fmessage">Votre message</label>
+      </div>
+      <button type="submit" class="form-submit">Envoyer &rarr;</button>
+    </form>
+  </div>
+</section>
+
+<!-- ========================================
+     FOOTER
+     ======================================== -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">ORN'ELAGAGE</div>
+      <p class="footer-desc">
+        Soci&eacute;t&eacute; par actions simplifi&eacute;e (SAS) sp&eacute;cialis&eacute;e dans l'&eacute;lagage, l'abattage et l'entretien paysager. Plus de 30 ans d'exp&eacute;rience en Normandie.
+      </p>
+    </div>
+    <div>
+      <div class="footer-col-title">Navigation</div>
+      <ul class="footer-links">
+        <li><a href="#about">&Agrave; propos</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#work">R&eacute;alisations</a></li>
+        <li><a href="#zones">Zones</a></li>
+        <li><a href="articles.html">Articles</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Services</div>
+      <ul class="footer-links">
+        <li><a href="#services">&Eacute;lagage</a></li>
+        <li><a href="#services">Abattage</a></li>
+        <li><a href="#services">Taille de haies</a></li>
+        <li><a href="#services">D&eacute;broussaillage</a></li>
+        <li><a href="#services">Broyage</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact</div>
+      <ul class="footer-links">
+        <li><a href="tel:0233655586">02 33 65 55 86</a></li>
+        <li><a href="mailto:ornelagage@gmail.com">ornelagage@gmail.com</a></li>
+        <li><a href="https://www.facebook.com/Ornelagage" target="_blank" rel="noopener">Facebook</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2024 ORN'ELAGAGE SAS &mdash; Tous droits r&eacute;serv&eacute;s</span>
+    <span>ZA Les Coudrettes, 364 Rue Ren&eacute; Prieur, 61100 Flers</span>
+  </div>
+</footer>
+
+<!-- ========================================
+     SCRIPTS
+     ======================================== -->
+<script>
+// Mobile nav toggle
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+navToggle.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+  const spans = navToggle.querySelectorAll('span');
+  if (navLinks.classList.contains('open')) {
+    spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+    spans[1].style.opacity = '0';
+    spans[2].style.transform = 'rotate(-45deg) translate(5px, -5px)';
+  } else {
+    spans[0].style.transform = '';
+    spans[1].style.opacity = '';
+    spans[2].style.transform = '';
+  }
+});
+
+// Close nav on link click (mobile)
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    const spans = navToggle.querySelectorAll('span');
+    spans[0].style.transform = '';
+    spans[1].style.opacity = '';
+    spans[2].style.transform = '';
+  });
+});
+
+// Scroll reveal
+const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, {
+  threshold: 0.12,
+  rootMargin: '0px 0px -40px 0px'
+});
+
+revealElements.forEach(el => revealObserver.observe(el));
+
+// Contact form mailto handler
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const name = document.getElementById('fname').value;
+  const email = document.getElementById('femail').value;
+  const phone = document.getElementById('fphone').value;
+  const service = document.getElementById('fservice').value;
+  const message = document.getElementById('fmessage').value;
+
+  const subject = encodeURIComponent('Demande de devis - ' + service);
+  const body = encodeURIComponent(
+    'Nom : ' + name + '\n' +
+    'Email : ' + email + '\n' +
+    'Téléphone : ' + phone + '\n' +
+    'Service : ' + service + '\n\n' +
+    'Message :\n' + message
+  );
+
+  window.location.href = 'mailto:ornelagage@gmail.com?subject=' + subject + '&body=' + body;
+});
+</script>
+
+</body>
+</html>

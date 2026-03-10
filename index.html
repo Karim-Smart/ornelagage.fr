@@ -1,0 +1,2200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ORN'ELAGAGE, spécialiste élagage, abattage et entretien d'espaces verts à Flers (61) en Normandie. Plus de 30 ans d'expérience à votre service.">
+<meta name="robots" content="index, follow">
+<title>Accueil | ORN'ELAGAGE — Élagage à Flers (61)</title>
+<link rel="canonical" href="https://ornelagage.fr/">
+<meta property="og:title" content="ORN'ELAGAGE — Élagage & Espaces Verts à Flers (61)">
+<meta property="og:description" content="Spécialiste élagage, abattage et entretien d'espaces verts à Flers en Normandie. Plus de 30 ans d'expérience.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/images/hero.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "ORN'ELAGAGE",
+  "description": "Spécialiste de l'élagage, abattage et entretien d'espaces verts à Flers en Normandie.",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Flers",
+    "postalCode": "61100",
+    "addressRegion": "Normandie",
+    "addressCountry": "FR"
+  },
+  "telephone": ["02 33 65 55 86", "06 75 79 89 36"],
+  "email": "ornelagage@orange.fr",
+  "url": "https://ornelagage.fr",
+  "image": "assets/images/hero.jpg",
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Services d'élagage et d'entretien",
+    "itemListElement": [
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Élagage et émondage"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Taille de haies"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Abattage d'arbres"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Débroussaillage"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Entretien de jardins"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Broyage de branches"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Évacuation de déchets verts"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Entretien de terrains"}}
+    ]
+  }
+}
+</script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#39ff14">
+<link rel="preload" as="image" href="assets/images/ORNELAGAGE.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ========== RESET & BASE ========== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: hidden; scroll-snap-type: y proximity; }
+body {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 300;
+  color: #d4e8d0;
+  background: #0a140a;
+  overflow-x: hidden;
+  line-height: 1.7;
+  letter-spacing: 0.02em;
+}
+
+/* ========== SCROLLBAR ========== */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #0a140a; }
+::-webkit-scrollbar-thumb { background: #2a4a2a; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #39ff14; }
+
+/* ========== SVG NOISE OVERLAY ========== */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+/* ========== FLOATING LEAVES ========== */
+.leaf-container {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 9998;
+  overflow: hidden;
+}
+.leaf {
+  position: absolute;
+  top: -60px;
+  opacity: 0;
+  animation: leafFall linear infinite;
+}
+.leaf::before {
+  content: '';
+  display: block;
+  width: var(--size, 20px);
+  height: var(--size, 20px);
+  background: var(--color, #39ff1420);
+  clip-path: polygon(50% 0%, 80% 20%, 100% 50%, 80% 80%, 50% 100%, 30% 80%, 0% 50%, 20% 20%);
+  animation: leafSpin 4s ease-in-out infinite;
+}
+.leaf:nth-child(1) { left: 5%; --size: 14px; --color: #39ff1418; animation-duration: 18s; animation-delay: 0s; }
+.leaf:nth-child(2) { left: 15%; --size: 10px; --color: #6b8f7120; animation-duration: 22s; animation-delay: 3s; }
+.leaf:nth-child(3) { left: 28%; --size: 18px; --color: #39ff1412; animation-duration: 16s; animation-delay: 7s; }
+.leaf:nth-child(4) { left: 42%; --size: 12px; --color: #6b8f7118; animation-duration: 25s; animation-delay: 2s; }
+.leaf:nth-child(5) { left: 55%; --size: 16px; --color: #39ff1415; animation-duration: 20s; animation-delay: 5s; }
+.leaf:nth-child(6) { left: 68%; --size: 11px; --color: #6b8f7122; animation-duration: 19s; animation-delay: 8s; }
+.leaf:nth-child(7) { left: 78%; --size: 20px; --color: #39ff1410; animation-duration: 24s; animation-delay: 1s; }
+.leaf:nth-child(8) { left: 88%; --size: 13px; --color: #6b8f7115; animation-duration: 21s; animation-delay: 6s; }
+.leaf:nth-child(9) { left: 35%; --size: 9px; --color: #39ff1420; animation-duration: 27s; animation-delay: 4s; }
+.leaf:nth-child(10) { left: 92%; --size: 15px; --color: #6b8f7118; animation-duration: 17s; animation-delay: 9s; }
+.leaf:nth-child(11) { left: 50%; --size: 11px; --color: #39ff1414; animation-duration: 23s; animation-delay: 11s; }
+.leaf:nth-child(12) { left: 8%; --size: 17px; --color: #6b8f7116; animation-duration: 26s; animation-delay: 13s; }
+
+@keyframes leafFall {
+  0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+  5% { opacity: 0.7; }
+  50% { transform: translateY(50vh) translateX(80px) rotate(180deg); opacity: 0.5; }
+  95% { opacity: 0.3; }
+  100% { transform: translateY(105vh) translateX(-40px) rotate(360deg); opacity: 0; }
+}
+@keyframes leafSpin {
+  0%, 100% { transform: rotateY(0deg) scale(1); }
+  50% { transform: rotateY(180deg) scale(0.8); }
+}
+
+/* ========== MIST / FOG ========== */
+.mist {
+  position: fixed;
+  top: 0; left: 0;
+  width: 200%; height: 100%;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.06;
+  background:
+    radial-gradient(ellipse 600px 200px at 20% 30%, #6b8f71 0%, transparent 70%),
+    radial-gradient(ellipse 800px 150px at 70% 60%, #39ff14 0%, transparent 70%),
+    radial-gradient(ellipse 500px 250px at 50% 80%, #6b8f71 0%, transparent 70%);
+  animation: mistDrift 30s ease-in-out infinite alternate;
+}
+@keyframes mistDrift {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-15%); }
+}
+
+/* ========== PARALLAX TREE SILHOUETTES ========== */
+.parallax-trees {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+.tree-layer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  opacity: var(--opacity);
+}
+
+/* ========== NAVIGATION ========== */
+.nav {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(180deg, #0c1a0cee 0%, #0c1a0c00 100%);
+  transition: all 0.5s ease;
+}
+.nav.scrolled {
+  background: #0c1a0ce8;
+  backdrop-filter: blur(20px) saturate(1.5);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  padding: 0.7rem 2rem;
+  box-shadow: 0 2px 40px #39ff1410;
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  text-decoration: none;
+}
+.nav-logo img {
+  height: 48px;
+  width: auto;
+  filter: drop-shadow(0 0 8px #39ff1440);
+  transition: height 0.5s ease;
+}
+.nav.scrolled .nav-logo img { height: 38px; }
+.nav-logo-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #d4e8d0;
+  letter-spacing: 0.05em;
+}
+.nav-logo-text span { color: #39ff14; }
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+  align-items: center;
+}
+.nav-links a {
+  color: #a8c8a4;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  position: relative;
+  padding: 0.3rem 0;
+  transition: color 0.3s;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 50%;
+  width: 0; height: 1px;
+  background: #39ff14;
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+.nav-links a:hover, .nav-links a.active { color: #39ff14; }
+.nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+.nav-cta {
+  background: linear-gradient(135deg, #39ff1420, #39ff1408) !important;
+  border: 1px solid #39ff1440 !important;
+  padding: 0.5rem 1.2rem !important;
+  border-radius: 30px !important;
+  color: #39ff14 !important;
+  transition: all 0.3s ease !important;
+}
+.nav-cta:hover {
+  background: #39ff1430 !important;
+  box-shadow: 0 0 20px #39ff1420 !important;
+}
+
+/* Mobile nav */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 5px;
+}
+.nav-toggle span {
+  display: block;
+  width: 28px;
+  height: 2px;
+  background: #d4e8d0;
+  transition: all 0.3s ease;
+  border-radius: 2px;
+}
+
+@media (max-width: 900px) {
+  .nav-toggle { display: flex; }
+  .nav-links {
+    position: fixed;
+    top: 0; right: -100%;
+    width: 70%;
+    max-width: 320px;
+    height: 100vh;
+    flex-direction: column;
+    background: #0c1a0cf5;
+    backdrop-filter: blur(30px);
+    padding: 5rem 2rem 2rem;
+    gap: 1.5rem;
+    transition: right 0.4s ease;
+    border-left: 1px solid #39ff1415;
+  }
+  .nav-links.open { right: 0; }
+  .nav-links a { font-size: 1rem; }
+}
+
+/* ========== HERO (SPLIT LAYOUT) ========== */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 700px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  z-index: 10;
+}
+/* Left side — image */
+.hero-image-side {
+  position: relative;
+  overflow: hidden;
+  clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
+  z-index: 2;
+}
+@keyframes heroBorderFlow {
+  0%, 100% { background-position: 0% 0%; }
+  50% { background-position: 0% 100%; }
+}
+.hero-image-side img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: brightness(0.55) saturate(0.8);
+  animation: heroBreath 8s ease-in-out infinite;
+}
+.hero-image-fade {
+  position: absolute;
+  top: 0; right: 0;
+  width: 40%; height: 100%;
+  background: linear-gradient(90deg, transparent 0%, #0c1a0c 100%);
+  z-index: 2;
+}
+.hero-image-fade-bottom {
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%; height: 30%;
+  background: linear-gradient(0deg, #0c1a0c 0%, transparent 100%);
+  z-index: 2;
+}
+@keyframes heroBreath {
+  0%, 100% { transform: scale(1); filter: brightness(0.55) saturate(0.8); }
+  50% { transform: scale(1.03); filter: brightness(0.6) saturate(0.9); }
+}
+/* Right side — black with logo */
+.hero-brand-side {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #0a140a;
+  padding: 3rem 3rem 3rem 5rem;
+  z-index: 5;
+}
+/* Skewed pseudo-element to fill the diagonal gap */
+.hero-brand-side::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -12%;
+  width: 15%; height: 100%;
+  background: #0a140a;
+  transform: skewX(-5deg);
+  z-index: 0;
+}
+/* Animated gradient line along the diagonal */
+.hero-brand-side::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -5.5%;
+  width: 3px; height: 100%;
+  background: linear-gradient(180deg, #39ff1400, #39ff14, #28b80e, #39ff1400);
+  background-size: 100% 200%;
+  animation: heroBorderFlow 3s ease-in-out infinite;
+  transform: skewX(-5deg);
+  z-index: 1;
+  filter: blur(1px);
+  box-shadow: 0 0 15px #39ff1460, 0 0 30px #39ff1420;
+}
+.hero-brand-glow {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, #39ff1408 0%, transparent 60%);
+  animation: glowPulse 6s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+}
+.hero-big-logo {
+  width: clamp(200px, 22vw, 350px);
+  height: auto;
+  filter: drop-shadow(0 0 30px #39ff1425);
+  animation: fadeInUp 1s ease 0.3s both;
+  margin-bottom: 2rem;
+}
+.hero-brand-side .hero-badge {
+  animation: fadeInUp 1s ease 0.5s both;
+}
+.hero-brand-side h1 {
+  animation: fadeInUp 1s ease 0.7s both;
+}
+.hero-brand-side .hero-sub {
+  animation: fadeInUp 1s ease 0.9s both;
+}
+.hero-brand-side .hero-buttons {
+  animation: fadeInUp 1s ease 1.1s both;
+}
+.hero-badge {
+  display: inline-block;
+  padding: 0.4rem 1.2rem;
+  border: 1px solid #39ff1430;
+  border-radius: 30px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #39ff14;
+  background: #39ff1410;
+  margin-bottom: 1.5rem;
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: #e8f5e4;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+.hero h1 em {
+  font-style: italic;
+  color: #39ff14;
+  text-shadow: 0 0 40px #39ff1430;
+}
+.hero-sub {
+  font-size: 1rem;
+  color: #a8c8a4;
+  margin-bottom: 2rem;
+  font-weight: 300;
+  line-height: 1.8;
+  text-align: center;
+  max-width: 420px;
+}
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.9rem 2rem;
+  background: linear-gradient(135deg, #39ff14, #28b80e);
+  color: #0c1a0c;
+  font-family: 'Raleway', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  box-shadow: 0 4px 25px #39ff1440;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 40px #39ff1460;
+}
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.9rem 2rem;
+  background: transparent;
+  color: #d4e8d0;
+  font-family: 'Raleway', sans-serif;
+  font-weight: 400;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  border-radius: 50px;
+  border: 1px solid #6b8f7140;
+  cursor: pointer;
+  transition: all 0.4s ease;
+}
+.btn-secondary:hover {
+  border-color: #39ff1460;
+  background: #39ff1410;
+  color: #39ff14;
+}
+.hero-scroll {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: #8aaa86;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  animation: fadeInUp 1s ease 1.4s both;
+}
+.hero-scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(180deg, #39ff14, transparent);
+  animation: scrollLine 2s ease-in-out infinite;
+}
+@keyframes scrollLine {
+  0%, 100% { opacity: 0.3; transform: scaleY(0.5); }
+  50% { opacity: 1; transform: scaleY(1); }
+}
+
+/* ========== WAVY DIVIDERS ========== */
+.wave-divider {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+  z-index: 10;
+}
+.wave-divider svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ========== SECTION BASE ========== */
+section {
+  position: relative;
+  z-index: 10;
+  padding: 6rem 2rem;
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
+}
+.section-glow {
+  position: absolute;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #39ff1406 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+.section-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+.section-label {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #39ff14;
+  margin-bottom: 1rem;
+  position: relative;
+  padding: 0 2rem;
+}
+.section-label::before, .section-label::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 30px; height: 1px;
+  background: #39ff1440;
+}
+.section-label::before { left: -15px; }
+.section-label::after { right: -15px; }
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 700;
+  color: #e8f5e4;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+.section-title em {
+  font-style: italic;
+  color: #39ff14;
+  text-shadow: 0 0 30px #39ff1420;
+}
+.section-desc {
+  color: #a8c8a4;
+  font-size: 1.05rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ========== ABOUT / INTRO ========== */
+.about {
+  background: linear-gradient(180deg, #0c1a0c 0%, #122412 50%, #0c1a0c 100%);
+}
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+.about-image-wrap {
+  position: relative;
+}
+.about-image {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  border-radius: 0;
+  clip-path: url(#organicBlob1);
+  filter: brightness(0.88) saturate(1.1);
+  transition: filter 0.5s ease;
+}
+.about-image-wrap:hover .about-image {
+  filter: brightness(0.9) saturate(1.2);
+}
+.about-image-glow {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80%; height: 80%;
+  background: radial-gradient(circle, #39ff1410 0%, transparent 70%);
+  z-index: -1;
+  filter: blur(40px);
+}
+.about-text h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  color: #e8f5e4;
+  margin-bottom: 1.5rem;
+  line-height: 1.3;
+}
+.about-text h3 em { color: #39ff14; font-style: italic; }
+.about-text p {
+  margin-bottom: 1.2rem;
+  color: #a8c8a4;
+  font-size: 0.95rem;
+}
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+.stat {
+  text-align: center;
+  padding: 1.2rem;
+  background: linear-gradient(135deg, #162a16, #112011);
+  border: 1px solid #2a4a2a;
+  border-radius: 16px;
+  position: relative;
+  overflow: hidden;
+}
+.stat::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background:
+    repeating-linear-gradient(90deg, #1a2a1a05 0px, transparent 1px, transparent 4px),
+    repeating-linear-gradient(0deg, #1a2a1a05 0px, transparent 1px, transparent 4px);
+  opacity: 0.5;
+}
+.stat-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #39ff14;
+  text-shadow: 0 0 20px #39ff1430;
+  display: block;
+}
+.stat-label {
+  font-size: 0.75rem;
+  color: #8aaa86;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: 0.3rem;
+}
+
+/* ========== SERVICES ========== */
+.services {
+  background: linear-gradient(180deg, #0c1a0c 0%, #151e10 30%, #1a2210 50%, #151e10 70%, #0c1a0c 100%);
+}
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+.service-card {
+  position: relative;
+  padding: 2rem;
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: default;
+  transition: all 0.5s ease;
+  /* Wood grain texture */
+  background:
+    repeating-linear-gradient(
+      85deg,
+      #162a16 0px, #162a16 1px,
+      transparent 1px, transparent 8px
+    ),
+    repeating-linear-gradient(
+      87deg,
+      #0a180a 0px, #0a180a 1px,
+      transparent 1px, transparent 12px
+    ),
+    linear-gradient(135deg, #14280f 0%, #112011 100%);
+  border: 1px solid #2a4a2a;
+}
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: radial-gradient(circle at 50% 0%, #39ff1408 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.service-card:hover::before { opacity: 1; }
+.service-card:hover {
+  transform: translateY(-5px);
+  border-color: #39ff1430;
+  box-shadow: 0 20px 60px #00000060, 0 0 30px #39ff1408;
+}
+.service-card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%;
+  width: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, #39ff14, transparent);
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateX(-50%);
+  z-index: 2;
+}
+.service-card:hover::after {
+  width: 100%;
+}
+.service-card-thumb {
+  height: 140px;
+  width: calc(100% + 4rem);
+  margin: -2rem -2rem 1.5rem;
+  object-fit: cover;
+  border-radius: 19px 19px 0 0;
+  display: block;
+  filter: brightness(0.6) saturate(0.9);
+  transition: filter 0.5s ease;
+  position: relative;
+  z-index: 1;
+}
+.service-card:hover .service-card-thumb {
+  filter: brightness(0.75) saturate(1.1);
+}
+.service-icon {
+  width: 50px; height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #39ff1415, #39ff1408);
+  border: 1px solid #39ff1420;
+  margin-bottom: 1.2rem;
+  font-size: 1.4rem;
+  position: relative;
+  z-index: 1;
+}
+.service-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  color: #e8f5e4;
+  margin-bottom: 0.8rem;
+  position: relative;
+  z-index: 1;
+}
+.service-card p {
+  font-size: 0.88rem;
+  color: #a8c8a4;
+  line-height: 1.6;
+  position: relative;
+  z-index: 1;
+}
+a.service-card {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+.service-card-arrow {
+  position: absolute;
+  bottom: 1.2rem;
+  right: 1.2rem;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #39ff1410;
+  border: 1px solid #39ff1420;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateX(-5px);
+  transition: all 0.3s ease;
+  z-index: 1;
+}
+.service-card:hover .service-card-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ========== EQUIPMENT ========== */
+.equipment {
+  background: linear-gradient(180deg, #0c1a0c 0%, #101e10 30%, #142214 50%, #101e10 70%, #0c1a0c 100%);
+}
+.equipment-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+.equipment-card {
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid #2a4a2a;
+  background: linear-gradient(135deg, #14280f, #112011);
+  transition: all 0.5s ease;
+}
+.equipment-card:hover {
+  border-color: #39ff1430;
+  transform: translateY(-5px);
+  box-shadow: 0 20px 60px #00000060, 0 0 30px #39ff1408;
+}
+.equipment-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  filter: brightness(0.7) saturate(0.9);
+  transition: all 0.5s ease;
+}
+.equipment-card:hover img {
+  filter: brightness(0.85) saturate(1.1);
+}
+.equipment-card-text {
+  padding: 1.5rem;
+}
+.equipment-card-text h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  color: #e8f5e4;
+  margin-bottom: 0.5rem;
+}
+.equipment-card-text p {
+  font-size: 0.88rem;
+  color: #a8c8a4;
+  line-height: 1.6;
+}
+@media (max-width: 900px) {
+  .equipment-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .equipment-grid { grid-template-columns: 1fr; }
+}
+
+/* ========== GALLERY ========== */
+.gallery {
+  background: linear-gradient(180deg, #0c1a0c 0%, #0e1820 30%, #0c1e24 50%, #0e1820 70%, #0c1a0c 100%);
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto auto;
+  gap: 1.5rem;
+}
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid #2a4a2a;
+  cursor: pointer;
+  transition: all 0.5s ease;
+}
+.gallery-item:hover {
+  border-color: #39ff1430;
+  transform: scale(1.02);
+  box-shadow: 0 20px 60px #00000080;
+}
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.75) saturate(0.9);
+  transition: all 0.6s ease;
+}
+.gallery-item:hover img {
+  filter: brightness(0.88) saturate(1.1);
+  transform: scale(1.08);
+}
+/* Gallery image parallax tilt on hover */
+.gallery-item {
+  perspective: 600px;
+}
+.gallery-item:hover {
+  transform: scale(1.02) rotateX(2deg) rotateY(-2deg);
+}
+.gallery-item:hover img {
+  transform: scale(1.08) translateZ(10px);
+}
+.gallery-item--large {
+  grid-row: span 2;
+}
+.gallery-item--large img { min-height: 100%; }
+.gallery-caption {
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%;
+  padding: 2rem 1.5rem 1.5rem;
+  background: linear-gradient(0deg, #0c1a0cdd 0%, transparent 100%);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.4s ease;
+}
+.gallery-item:hover .gallery-caption {
+  opacity: 1;
+  transform: translateY(0);
+}
+.gallery-caption h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  color: #e8f5e4;
+}
+.gallery-caption p {
+  font-size: 0.8rem;
+  color: #8aaa86;
+  margin-top: 0.3rem;
+}
+
+/* Gallery organic masked images */
+.gallery-organic {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 3rem;
+}
+.gallery-organic-item {
+  position: relative;
+  overflow: visible;
+}
+.gallery-organic-item img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  filter: brightness(0.7) saturate(1.1);
+  transition: all 0.5s ease;
+}
+.gallery-organic-item:nth-child(1) img {
+  clip-path: polygon(25% 0%, 75% 0%, 100% 25%, 100% 75%, 75% 100%, 25% 100%, 0% 75%, 0% 25%);
+}
+.gallery-organic-item:nth-child(2) img {
+  clip-path: ellipse(48% 48% at 50% 50%);
+}
+.gallery-organic-item:nth-child(3) img {
+  clip-path: polygon(50% 0%, 90% 20%, 100% 60%, 75% 100%, 25% 100%, 0% 60%, 10% 20%);
+}
+.gallery-organic-item:hover img {
+  filter: brightness(0.85) saturate(1.2);
+  transform: scale(1.05);
+}
+.gallery-organic-label {
+  text-align: center;
+  margin-top: 1rem;
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  color: #a8c8a4;
+}
+
+/* ========== ZONES ========== */
+.zones {
+  background: linear-gradient(180deg, #0c1a0c 0%, #12200e 30%, #162810 50%, #12200e 70%, #0c1a0c 100%);
+}
+.zones-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+.zones-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+  list-style: none;
+}
+.zones-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.8rem 1rem;
+  background: linear-gradient(135deg, #162a16, #112011);
+  border: 1px solid #2a4a2a;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  color: #a8c8a4;
+  transition: all 0.3s ease;
+}
+.zones-list li:first-child {
+  border-color: #39ff1430;
+  background: linear-gradient(135deg, #39ff1410, #112011);
+}
+.zones-list li:first-child .zone-dot { background: #39ff14; box-shadow: 0 0 10px #39ff1460; }
+.zones-list li:hover {
+  border-color: #39ff1440;
+  transform: translateX(5px);
+}
+.zone-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #6b8f71;
+  flex-shrink: 0;
+}
+.zones-map {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid #2a4a2a;
+}
+.zones-map iframe {
+  width: 100%;
+  height: 400px;
+  border: none;
+  filter: grayscale(0.8) brightness(0.55) contrast(1.2) sepia(0.3) hue-rotate(80deg);
+  transition: filter 0.5s ease;
+}
+.zones-map:hover iframe {
+  filter: grayscale(0.5) brightness(0.5) contrast(1.1) sepia(0.2) hue-rotate(80deg);
+}
+
+/* ========== TESTIMONIALS / TRUST ========== */
+.trust {
+  background: linear-gradient(180deg, #0c1a0c 0%, #14200e 30%, #182810 50%, #14200e 70%, #0c1a0c 100%);
+}
+.trust-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+.trust-card {
+  padding: 2rem 2rem 2rem 2.5rem;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #14280f80, #11201180);
+  border: 1px solid #2a4a2a;
+  border-left: 3px solid #39ff1450;
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+  transition: border-left-color 0.3s ease;
+}
+.trust-card:hover {
+  border-left-color: #39ff14;
+}
+.trust-card::before {
+  content: '\201C';
+  position: absolute;
+  top: -15px; left: 12px;
+  font-family: 'Playfair Display', serif;
+  font-size: 8rem;
+  color: #39ff1425;
+  line-height: 1;
+  text-shadow: 0 0 40px #39ff1415;
+}
+.trust-card::after {
+  content: '\201D';
+  position: absolute;
+  bottom: -30px; right: 15px;
+  font-family: 'Playfair Display', serif;
+  font-size: 8rem;
+  color: #39ff1415;
+  line-height: 1;
+}
+.trust-card p {
+  font-size: 0.95rem;
+  color: #a8c8a4;
+  font-style: italic;
+  line-height: 1.7;
+  margin-bottom: 1.2rem;
+  position: relative;
+  z-index: 1;
+}
+.trust-author {
+  font-size: 0.8rem;
+  color: #8aaa86;
+  font-weight: 500;
+  position: relative;
+  z-index: 1;
+}
+.trust-stars {
+  color: #39ff14;
+  font-size: 0.85rem;
+  margin-bottom: 0.8rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* ========== CONTACT ========== */
+.contact {
+  background: linear-gradient(180deg, #0c1a0c 0%, #101a14 30%, #0e1e18 50%, #101a14 70%, #0c1a0c 100%);
+}
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+}
+.contact-info-card {
+  padding: 1.5rem;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #162a16, #112011);
+  border: 1px solid #2a4a2a;
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+  transition: all 0.3s ease;
+}
+.contact-info-card:hover {
+  border-color: #39ff1430;
+  transform: translateX(5px);
+}
+.contact-info-icon {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #39ff1415, #39ff1408);
+  border: 1px solid #39ff1420;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+.contact-info-card h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  color: #e8f5e4;
+  margin-bottom: 0.3rem;
+}
+.contact-info-card p, .contact-info-card a {
+  font-size: 0.88rem;
+  color: #a8c8a4;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.contact-info-card a:hover { color: #39ff14; }
+
+/* Contact form */
+.contact-form {
+  background:
+    repeating-linear-gradient(85deg, #162a16 0px, #162a16 1px, transparent 1px, transparent 8px),
+    repeating-linear-gradient(87deg, #0a180a 0px, #0a180a 1px, transparent 1px, transparent 12px),
+    linear-gradient(135deg, #14280f, #112011);
+  border: 1px solid #2a4a2a;
+  border-radius: 24px;
+  padding: 2.5rem;
+}
+.form-group {
+  margin-bottom: 1.2rem;
+  position: relative;
+}
+.form-group label {
+  position: absolute;
+  top: 0.9rem;
+  left: 1.2rem;
+  font-size: 0.9rem;
+  color: #8aaa86;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 500;
+  pointer-events: none;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: left top;
+  z-index: 1;
+}
+.form-group input:focus ~ label,
+.form-group input:not(:placeholder-shown) ~ label,
+.form-group textarea:focus ~ label,
+.form-group textarea:not(:placeholder-shown) ~ label,
+.form-group select ~ label {
+  top: -0.6rem;
+  left: 0.8rem;
+  font-size: 0.65rem;
+  color: #39ff14;
+  background: #0a140a;
+  padding: 0 0.4rem;
+  border-radius: 4px;
+}
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 0.9rem 1.2rem;
+  background: #0a140a;
+  border: 1px solid #2a4a2a;
+  border-radius: 12px;
+  color: #d4e8d0;
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 300;
+  transition: all 0.3s ease;
+  outline: none;
+}
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: #39ff1460;
+  box-shadow: 0 0 15px #39ff1418, 0 0 30px #39ff1408, inset 0 0 10px #39ff1405;
+}
+.form-group textarea { resize: vertical; min-height: 120px; }
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.form-submit {
+  width: 100%;
+  padding: 1rem;
+  margin-top: 0.5rem;
+}
+
+/* ========== FOOTER ========== */
+.footer {
+  position: relative;
+  z-index: 10;
+  background: #0a140a;
+  border-top: 1px solid #2a4a2a;
+  padding: 4rem 2rem 2rem;
+}
+.footer-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+.footer-brand img {
+  height: 50px;
+  margin-bottom: 1rem;
+  filter: drop-shadow(0 0 8px #39ff1430);
+}
+.footer-brand p {
+  font-size: 0.88rem;
+  color: #8aaa86;
+  line-height: 1.7;
+  margin-bottom: 1.2rem;
+}
+.footer-social {
+  display: flex;
+  gap: 0.8rem;
+}
+.footer-social a {
+  width: 40px; height: 40px;
+  border-radius: 12px;
+  background: #162a16;
+  border: 1px solid #2a4a2a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #8aaa86;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+.footer-social a:hover {
+  border-color: #39ff14;
+  color: #39ff14;
+  box-shadow: 0 0 15px #39ff1420;
+}
+.footer h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  color: #e8f5e4;
+  margin-bottom: 1.2rem;
+}
+.footer ul {
+  list-style: none;
+}
+.footer ul li { margin-bottom: 0.6rem; }
+.footer ul a {
+  color: #8aaa86;
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: color 0.3s;
+}
+.footer ul a:hover { color: #39ff14; }
+.footer-bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-top: 2rem;
+  border-top: 1px solid #2a4a2a;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.footer-bottom p {
+  font-size: 0.78rem;
+  color: #6b8f71;
+}
+.footer-bottom a {
+  color: #8aaa86;
+  text-decoration: none;
+}
+.footer-bottom a:hover { color: #39ff14; }
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 900px) {
+  .about-grid, .contact-grid, .zones-content { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; }
+  .gallery-item--large { grid-row: span 1; }
+  .gallery-organic { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .about-stats { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    grid-template-rows: 45vh auto;
+    height: auto;
+    min-height: 100vh;
+  }
+  .hero-image-side { clip-path: none; }
+  .hero-brand-side::before { display: none; }
+  .hero-brand-side::after { display: none; }
+  .hero-image-fade { width: 0; }
+  .hero-image-fade-bottom { height: 50%; }
+  .hero-brand-side { padding: 2rem 1.5rem 4rem; }
+  .hero-big-logo { width: clamp(150px, 40vw, 250px); }
+}
+@media (max-width: 600px) {
+  section { padding: 4rem 1.2rem; }
+  .gallery-grid { grid-template-columns: 1fr; }
+  .gallery-organic { grid-template-columns: 1fr; }
+  .zones-list { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .about-stats { grid-template-columns: 1fr; }
+  .hero-buttons { flex-direction: column; align-items: center; }
+}
+
+/* ========== ANIMATION ON SCROLL (SIMPLE) ========== */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ========== BACK TO TOP BUTTON ========== */
+.back-to-top {
+  position: fixed;
+  bottom: 2rem; right: 2rem;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: #112011;
+  border: 1px solid #39ff1440;
+  color: #39ff14;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.4s ease;
+  box-shadow: 0 4px 20px #00000060;
+}
+.back-to-top.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.back-to-top:hover {
+  background: #39ff1420;
+  border-color: #39ff14;
+  box-shadow: 0 0 20px #39ff1430;
+  transform: translateY(-3px);
+}
+
+/* ========== TESTIMONIAL SLIDE ANIMATIONS ========== */
+.trust-card.reveal-left {
+  opacity: 0;
+  transform: translateX(-60px);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.trust-card.reveal-right {
+  opacity: 0;
+  transform: translateX(60px);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.trust-card.reveal-left.visible,
+.trust-card.reveal-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ========== SKIP TO CONTENT ========== */
+.skip-to-content { position: absolute; top: -100%; left: 50%; transform: translateX(-50%); background: #39ff14; color: #0c1a0c; padding: 0.75rem 1.5rem; border-radius: 0 0 8px 8px; z-index: 10001; font-weight: 600; text-decoration: none; transition: top 0.3s; } .skip-to-content:focus { top: 0; }
+
+/* ========== LOADING SCREEN ========== */
+.loading-screen {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: #0a140a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+.loading-screen.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+.loading-screen img {
+  width: 120px; height: auto;
+  animation: loadingPulse 1s ease-in-out infinite;
+  filter: drop-shadow(0 0 30px #39ff1440);
+}
+@keyframes loadingPulse {
+  0%, 100% { opacity: 0.4; transform: scale(0.95); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+</style>
+</head>
+<body>
+
+<a class="skip-to-content" href="#main-content">Aller au contenu principal</a>
+
+<!-- Loading Screen -->
+<div class="loading-screen" id="loadingScreen">
+  <img src="assets/logo.svg" alt="Chargement...">
+</div>
+
+<!-- SVG Clip Paths (hidden) -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <clipPath id="organicBlob1" clipPathUnits="objectBoundingBox">
+      <path d="M0.5,0.02 C0.7,0.02 0.88,0.1 0.94,0.25 C1.0,0.4 0.98,0.6 0.93,0.75 C0.88,0.9 0.72,0.98 0.5,0.98 C0.28,0.98 0.12,0.9 0.07,0.75 C0.02,0.6 0.0,0.4 0.06,0.25 C0.12,0.1 0.3,0.02 0.5,0.02"/>
+    </clipPath>
+    <clipPath id="leafShape" clipPathUnits="objectBoundingBox">
+      <path d="M0.5,0 C0.65,0.1 0.95,0.35 0.98,0.55 C1.0,0.7 0.85,0.9 0.5,1.0 C0.15,0.9 0.0,0.7 0.02,0.55 C0.05,0.35 0.35,0.1 0.5,0"/>
+    </clipPath>
+  </defs>
+</svg>
+
+<!-- Floating Leaves -->
+<div class="leaf-container">
+  <div class="leaf"></div>
+  <div class="leaf"></div>
+  <div class="leaf"></div>
+  <div class="leaf"></div>
+  <div class="leaf"></div>
+  <div class="leaf"></div>
+  <div class="leaf"></div>
+  <div class="leaf"></div>
+  <div class="leaf"></div>
+  <div class="leaf"></div>
+  <div class="leaf"></div>
+  <div class="leaf"></div>
+</div>
+
+<!-- Mist Layer -->
+<div class="mist"></div>
+
+<!-- Parallax Tree Silhouettes -->
+<div class="parallax-trees">
+  <!-- Back layer - faint distant trees -->
+  <svg class="tree-layer" style="--opacity: 0.04; height: 60%;" viewBox="0 0 1440 400" preserveAspectRatio="none">
+    <path fill="#0a2a0a" d="M0,400 L0,280 C20,280 30,180 40,180 C50,180 55,250 60,250 C70,250 75,150 85,150 C95,150 100,250 110,250 C120,250 130,200 140,200 C150,200 160,260 170,260 L170,400 Z M200,400 L200,300 C210,300 215,190 225,190 C235,190 240,270 250,270 C260,270 270,220 280,220 C290,220 295,280 305,280 L305,400 Z M400,400 L400,250 C410,250 420,140 430,140 C440,140 450,230 460,230 C470,230 475,170 485,170 C495,170 505,250 515,250 L515,400 Z M600,400 L600,290 C610,290 620,200 630,200 C640,200 645,260 655,260 C665,260 675,180 685,180 C695,180 700,260 710,260 L710,400 Z M800,400 L800,270 C815,270 820,160 835,160 C850,160 855,250 870,250 L870,400 Z M950,400 L950,240 C960,240 970,130 980,130 C990,130 1000,220 1010,220 C1020,220 1030,170 1040,170 C1050,170 1060,240 1070,240 L1070,400 Z M1150,400 L1150,280 C1165,280 1170,180 1185,180 C1200,180 1205,260 1220,260 L1220,400 Z M1300,400 L1300,260 C1310,260 1320,160 1330,160 C1340,160 1350,240 1360,240 C1370,240 1380,200 1390,200 C1400,200 1410,260 1420,260 L1440,260 L1440,400 Z"/>
+  </svg>
+  <!-- Mid layer -->
+  <svg class="tree-layer" style="--opacity: 0.07; height: 45%;" viewBox="0 0 1440 300" preserveAspectRatio="none">
+    <path fill="#061506" d="M0,300 L0,200 C15,200 20,80 35,80 C50,80 55,180 70,180 C85,180 95,120 110,120 C125,120 130,200 145,200 L145,300 Z M220,300 L220,180 C235,180 245,60 260,60 C275,60 280,160 295,160 C310,160 320,100 335,100 C350,100 360,180 375,180 L375,300 Z M450,300 L450,220 C465,220 475,110 490,110 C505,110 510,200 525,200 L525,300 Z M620,300 L620,190 C635,190 645,70 660,70 C675,70 685,170 700,170 C715,170 720,120 735,120 C750,120 755,190 770,190 L770,300 Z M850,300 L850,210 C865,210 875,100 890,100 C905,100 910,190 925,190 L925,300 Z M1020,300 L1020,170 C1035,170 1040,50 1055,50 C1070,50 1080,150 1095,150 C1110,150 1115,100 1130,100 C1145,100 1155,170 1170,170 L1170,300 Z M1250,300 L1250,200 C1265,200 1275,90 1290,90 C1305,90 1310,180 1325,180 L1325,300 Z M1380,300 L1380,230 C1395,230 1405,140 1420,140 C1430,140 1440,200 1440,200 L1440,300 Z"/>
+  </svg>
+  <!-- Front layer - darkest, closest -->
+  <svg class="tree-layer" style="--opacity: 0.1; height: 30%;" viewBox="0 0 1440 200" preserveAspectRatio="none">
+    <path fill="#030903" d="M0,200 L0,140 C10,140 15,40 30,40 C45,40 50,120 65,120 C80,120 85,80 100,80 C115,80 120,140 135,140 L135,200 Z M200,200 L200,150 C215,150 225,60 240,60 C255,60 260,130 275,130 L275,200 Z M350,200 L350,120 C365,120 375,20 390,20 C405,20 415,100 430,100 L430,200 Z M520,200 L520,150 C530,150 540,70 555,70 C570,70 580,130 595,130 L595,200 Z M680,200 L680,130 C695,130 705,30 720,30 C735,30 740,110 755,110 C770,110 775,70 790,70 C805,70 815,130 830,130 L830,200 Z M920,200 L920,140 C935,140 945,50 960,50 C975,50 985,120 1000,120 L1000,200 Z M1080,200 L1080,150 C1095,150 1100,60 1115,60 C1130,60 1140,130 1155,130 L1155,200 Z M1250,200 L1250,130 C1265,130 1270,40 1285,40 C1300,40 1310,110 1325,110 C1340,110 1345,70 1360,70 C1375,70 1385,130 1400,130 L1440,130 L1440,200 Z"/>
+  </svg>
+</div>
+
+<!-- ============ NAVIGATION ============ -->
+<nav class="nav" id="nav" role="navigation" aria-label="Navigation principale">
+  <a href="index.html" class="nav-logo">
+    <img src="assets/logo.svg" alt="ORN'ELAGAGE">
+    <span class="nav-logo-text">ORN'<span>ELAGAGE</span></span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html#about">À propos</a></li>
+    <li><a href="index.html#services">Services</a></li>
+    <li><a href="realisations.html">Réalisations</a></li>
+    <li><a href="index.html#zones">Zones</a></li>
+    <li><a href="articles.html">Articles</a></li>
+    <li><a href="index.html#contact" class="nav-cta">Contact</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<main id="main-content" role="main">
+
+<!-- ============ HERO (SPLIT) ============ -->
+<section class="hero" id="hero">
+  <!-- Left: Nature image -->
+  <div class="hero-image-side">
+    <img src="assets/images/photoaccueil.png" alt="ORN'ELAGAGE - Élagage professionnel à Flers" decoding="async">
+    <div class="hero-image-fade"></div>
+    <div class="hero-image-fade-bottom"></div>
+  </div>
+  <!-- Right: Black + big logo -->
+  <div class="hero-brand-side">
+    <div class="hero-brand-glow"></div>
+    <img src="assets/logo.svg" alt="Logo ORN'ELAGAGE" class="hero-big-logo" decoding="async">
+    <div class="hero-badge">Experts depuis plus de 30 ans</div>
+    <h1>L'art de <em>sublimer</em><br>vos arbres</h1>
+    <p class="hero-sub">
+      Élagage, abattage et entretien d'espaces verts en Normandie.
+      ORN'ELAGAGE prend soin de votre patrimoine arboré avec passion et savoir-faire.
+    </p>
+    <div class="hero-buttons">
+      <a href="tel:0675798936" class="btn-primary" aria-label="Appeler ORN'ELAGAGE au 06 75 79 89 36">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        06 75 79 89 36
+      </a>
+      <a href="tel:0233655586" class="btn-secondary" aria-label="Appeler ORN'ELAGAGE au 02 33 65 55 86">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        02 33 65 55 86
+      </a>
+      <a href="#contact" class="btn-secondary" aria-label="Demander un devis gratuit">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Devis gratuit
+      </a>
+    </div>
+    <a href="#about" class="hero-scroll">
+      <span>Découvrir</span>
+      <span class="hero-scroll-line"></span>
+    </a>
+  </div>
+</section>
+
+<!-- Wave Divider -->
+<div class="wave-divider">
+  <svg viewBox="0 0 1440 100" preserveAspectRatio="none" style="height: 80px;">
+    <path fill="#122412" d="M0,0 C240,100 480,20 720,60 C960,100 1200,30 1440,70 L1440,100 L0,100 Z" opacity="0.5"/>
+    <path fill="#0c1a0c" d="M0,30 C360,90 720,10 1080,60 C1260,80 1380,40 1440,50 L1440,100 L0,100 Z"/>
+  </svg>
+</div>
+
+<!-- ============ ABOUT ============ -->
+<section class="about" id="about">
+  <div class="section-glow" style="top: -200px; left: -200px;"></div>
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Qui sommes-nous</span>
+      <h2 class="section-title">Plus de <em>30 ans</em> au service<br>de vos espaces verts</h2>
+      <p class="section-desc">Depuis notre création, ORN'ELAGAGE accompagne les particuliers et les professionnels de Normandie dans l'entretien et la valorisation de leur patrimoine arboré.</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-image-wrap reveal">
+        <img src="assets/images/photo1.png" alt="L'équipe ORN'ELAGAGE devant la nacelle SkyTrim" class="about-image" loading="lazy" decoding="async">
+        <div class="about-image-glow"></div>
+      </div>
+      <div class="about-text reveal reveal-delay-2">
+        <h3>Un savoir-faire <em>enraciné</em><br>dans la tradition normande</h3>
+        <p>
+          ORN'ELAGAGE (SAS) est une entreprise spécialisée dans l'élagage, l'abattage et l'entretien d'espaces verts, implantée à Flers dans l'Orne (61). Forte de plus de trois décennies d'expérience, notre équipe de professionnels qualifiés intervient dans tout le bocage normand.
+        </p>
+        <p>
+          Nous mettons notre expertise au service de la santé de vos arbres et de la beauté de vos espaces verts. Chaque intervention est réalisée dans le respect de l'arbre et de son environnement, avec un matériel professionnel régulièrement entretenu.
+        </p>
+        <div class="about-stats">
+          <div class="stat">
+            <span class="stat-number" data-target="30" data-suffix="+">0</span>
+            <span class="stat-label">Ans d'expérience</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number" data-target="61" data-suffix="">0</span>
+            <span class="stat-label">Orne, Normandie</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number" data-target="11" data-suffix="">0</span>
+            <span class="stat-label">Communes couvertes</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Wave Divider -->
+<div class="wave-divider">
+  <svg viewBox="0 0 1440 100" preserveAspectRatio="none" style="height: 80px;">
+    <path fill="#0e1e0e" d="M0,60 C200,10 400,80 600,40 C800,0 1000,70 1200,30 C1320,10 1400,40 1440,35 L1440,100 L0,100 Z" opacity="0.5"/>
+    <path fill="#0c1a0c" d="M0,50 C300,100 600,20 900,70 C1100,95 1300,30 1440,60 L1440,100 L0,100 Z"/>
+  </svg>
+</div>
+
+<!-- ============ SERVICES ============ -->
+<section class="services" id="services">
+  <div class="section-glow" style="top: 100px; right: -200px;"></div>
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Nos prestations</span>
+      <h2 class="section-title">Des services <em>complets</em><br>pour vos espaces verts</h2>
+      <p class="section-desc">De l'élagage à l'entretien complet, nous offrons une gamme complète de services pour les particuliers et les professionnels.</p>
+    </div>
+    <div class="services-grid">
+      <!-- Service 1 -->
+      <a href="taille-haies.html" class="service-card reveal reveal-delay-1">
+        <img src="assets/images/entretien1.jpg" alt="Taille de haies" class="service-card-thumb" loading="lazy" decoding="async">
+        <div class="service-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#39ff14" stroke-width="1.5"><path d="M12 22c4-3.5 8-7.5 8-12a8 8 0 1 0-16 0c0 4.5 4 8.5 8 12z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <h3>Taille de haies</h3>
+        <p>Taille et mise en forme de vos haies pour un extérieur soigné et harmonieux. Nous intervenons sur tous types de haies, quelle que soit leur hauteur.</p>
+        <span class="service-card-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#39ff14" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></span>
+      </a>
+      <!-- Service 2 -->
+      <a href="elagage-emondage.html" class="service-card reveal reveal-delay-2">
+        <img src="assets/images/elagage1.jpg" alt="Élagage" class="service-card-thumb" loading="lazy" decoding="async">
+        <div class="service-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#39ff14" stroke-width="1.5"><path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66L12 14"/><path d="M8 6l-2.5 2.5L9 12"/><path d="M17 8l2.5-2.5L16 2"/></svg>
+        </div>
+        <h3>Élagage & Émondage</h3>
+        <p>Taille raisonnée et émondage de vos arbres pour préserver leur santé, leur esthétique et assurer la sécurité de votre environnement.</p>
+        <span class="service-card-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#39ff14" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></span>
+      </a>
+      <!-- Service 3 -->
+      <a href="abattage.html" class="service-card reveal reveal-delay-3">
+        <img src="assets/images/arbre1.jpg" alt="Abattage" class="service-card-thumb" loading="lazy" decoding="async">
+        <div class="service-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#39ff14" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        <h3>Abattage d'arbres</h3>
+        <p>Abattage sécurisé d'arbres dangereux, malades ou gênants. Intervention en milieu contraint avec démontage pièce par pièce si nécessaire.</p>
+        <span class="service-card-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#39ff14" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></span>
+      </a>
+      <!-- Service 4 -->
+      <a href="debroussaillage.html" class="service-card reveal reveal-delay-1">
+        <img src="assets/images/debroussaillage.jpg" alt="Débroussaillage" class="service-card-thumb" loading="lazy" decoding="async">
+        <div class="service-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#39ff14" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+        </div>
+        <h3>Débroussaillage</h3>
+        <p>Nettoyage et débroussaillage de terrains en friche. Remise en état de parcelles envahies par la végétation sauvage.</p>
+        <span class="service-card-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#39ff14" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></span>
+      </a>
+      <!-- Service 5 -->
+      <a href="entretien-jardins.html" class="service-card reveal reveal-delay-2">
+        <img src="assets/images/jardin1.jpg" alt="Entretien de jardins" class="service-card-thumb" loading="lazy" decoding="async">
+        <div class="service-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#39ff14" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+        </div>
+        <h3>Entretien de jardins</h3>
+        <p>Entretien régulier ou ponctuel de vos jardins : tonte, désherbage, taille d'arbustes, ramassage de feuilles et soins saisonniers.</p>
+        <span class="service-card-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#39ff14" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></span>
+      </a>
+      <!-- Service 6 -->
+      <a href="broyage.html" class="service-card reveal reveal-delay-3">
+        <img src="assets/images/photo2.png" alt="Broyage" class="service-card-thumb" loading="lazy" decoding="async">
+        <div class="service-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#39ff14" stroke-width="1.5"><polyline points="16,3 21,3 21,8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21,16 21,21 16,21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+        </div>
+        <h3>Broyage</h3>
+        <p>Broyage des branches et des déchets de coupe sur place. Valorisation en paillage pour vos massifs et plates-bandes.</p>
+        <span class="service-card-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#39ff14" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></span>
+      </a>
+      <!-- Service 7 -->
+      <a href="evacuation-dechets.html" class="service-card reveal reveal-delay-1">
+        <img src="assets/images/photo5.png" alt="Évacuation" class="service-card-thumb" loading="lazy" decoding="async">
+        <div class="service-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#39ff14" stroke-width="1.5"><rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="23,7 16,12 16,7"/></svg>
+        </div>
+        <h3>Évacuation déchets verts</h3>
+        <p>Collecte et évacuation de tous vos déchets verts vers les filières de recyclage et valorisation agréées.</p>
+        <span class="service-card-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#39ff14" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></span>
+      </a>
+      <!-- Service 8 -->
+      <a href="entretien-terrains.html" class="service-card reveal reveal-delay-2">
+        <img src="assets/images/paysage1.jpg" alt="Entretien de terrains" class="service-card-thumb" loading="lazy" decoding="async">
+        <div class="service-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#39ff14" stroke-width="1.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        </div>
+        <h3>Entretien de terrains</h3>
+        <p>Entretien complet de vos terrains : fauchage, élagage de bordures, gestion des espaces naturels pour particuliers et collectivités.</p>
+        <span class="service-card-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#39ff14" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Wave Divider -->
+<div class="wave-divider">
+  <svg viewBox="0 0 1440 100" preserveAspectRatio="none" style="height: 80px;">
+    <path fill="#122412" d="M0,40 C180,90 360,10 540,50 C720,90 900,20 1080,60 C1200,80 1350,30 1440,45 L1440,100 L0,100 Z" opacity="0.5"/>
+    <path fill="#0c1a0c" d="M0,70 C240,20 480,80 720,40 C960,0 1200,70 1440,30 L1440,100 L0,100 Z"/>
+  </svg>
+</div>
+
+<!-- ============ EQUIPMENT ============ -->
+<section class="equipment" id="materiel">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Notre matériel</span>
+      <h2 class="section-title">Des équipements <em>professionnels</em><br>pour chaque intervention</h2>
+      <p class="section-desc">Nous investissons dans du matériel performant et régulièrement entretenu pour garantir des interventions rapides, propres et sécurisées.</p>
+    </div>
+    <div class="equipment-grid">
+      <div class="equipment-card reveal reveal-delay-1">
+        <img src="assets/images/photo5.png" alt="Camion grue ORN'ELAGAGE pour transport de grumes" loading="lazy" decoding="async">
+        <div class="equipment-card-text">
+          <h3>Camion grue</h3>
+          <p>Transport et évacuation de grumes et bois lourds directement depuis le chantier.</p>
+        </div>
+      </div>
+      <div class="equipment-card reveal reveal-delay-2">
+        <img src="assets/images/photo2.png" alt="Broyeur professionnel ORN'ELAGAGE" loading="lazy" decoding="async">
+        <div class="equipment-card-text">
+          <h3>Broyeur professionnel</h3>
+          <p>Broyage de branches sur site pour une évacuation rapide et un recyclage en copeaux.</p>
+        </div>
+      </div>
+      <div class="equipment-card reveal reveal-delay-3">
+        <img src="assets/images/photo1.png" alt="Nacelle SkyTrim ORN'ELAGAGE pour élagage en hauteur" loading="lazy" decoding="async">
+        <div class="equipment-card-text">
+          <h3>Nacelle SkyTrim</h3>
+          <p>Élagage en hauteur sécurisé, idéal pour les arbres difficiles d'accès sans abîmer le terrain.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Wave Divider -->
+<div class="wave-divider">
+  <svg viewBox="0 0 1440 100" preserveAspectRatio="none" style="height: 80px;">
+    <path fill="#0e1e0e" d="M0,50 C300,100 600,10 900,60 C1100,85 1300,25 1440,50 L1440,100 L0,100 Z" opacity="0.5"/>
+    <path fill="#0c1a0c" d="M0,40 C240,80 480,20 720,60 C960,90 1200,30 1440,70 L1440,100 L0,100 Z"/>
+  </svg>
+</div>
+
+<!-- ============ GALLERY ============ -->
+<section class="gallery" id="gallery">
+  <div class="section-glow" style="bottom: -200px; left: 50%; transform: translateX(-50%);"></div>
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Nos réalisations</span>
+      <h2 class="section-title">La nature <em>sublimée</em><br>par notre savoir-faire</h2>
+      <p class="section-desc">Découvrez quelques exemples de nos interventions en élagage, abattage et entretien d'espaces verts à travers la Normandie.</p>
+    </div>
+
+    <a href="realisations.html" class="gallery-grid reveal" style="text-decoration:none;color:inherit;">
+      <div class="gallery-item gallery-item--large">
+        <img src="assets/images/photo5.png" alt="Camion grue ORN'ELAGAGE pour évacuation de bois" loading="lazy" decoding="async">
+        <div class="gallery-caption">
+          <h4>Camion grue</h4>
+          <p>Évacuation et transport de bois</p>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <img src="assets/images/photo2.png" alt="Tracteur et broyeur professionnel ORN'ELAGAGE" loading="lazy" decoding="async">
+        <div class="gallery-caption">
+          <h4>Broyage sur site</h4>
+          <p>Tracteur et broyeur Epsilon</p>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <img src="assets/images/photo4.png" alt="Broyeur Eschlböck ORN'ELAGAGE" loading="lazy" decoding="async">
+        <div class="gallery-caption">
+          <h4>Matériel professionnel</h4>
+          <p>Broyeur Eschlböck haute performance</p>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <img src="assets/images/photo1.png" alt="Équipe ORN'ELAGAGE devant la nacelle SkyTrim" loading="lazy" decoding="async">
+        <div class="gallery-caption">
+          <h4>Notre équipe</h4>
+          <p>Des professionnels passionnés</p>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <img src="assets/images/photo3.png" alt="Enseigne ORN'ELAGAGE Olivier Lechat à Flers" loading="lazy" decoding="async">
+        <div class="gallery-caption">
+          <h4>ORN'ELAGAGE</h4>
+          <p>Olivier Lechat — Flers (61)</p>
+        </div>
+      </div>
+    </a>
+
+    <!-- Organic masked gallery -->
+    <a href="realisations.html" class="gallery-organic reveal" style="text-decoration:none;color:inherit;">
+      <div class="gallery-organic-item">
+        <img src="assets/images/photo6.png" alt="Tracteur et broyeur ORN'ELAGAGE en intervention" loading="lazy" decoding="async">
+        <div class="gallery-organic-label">Broyage</div>
+      </div>
+      <div class="gallery-organic-item">
+        <img src="assets/images/photo5.png" alt="Camion grue ORN'ELAGAGE" loading="lazy" decoding="async">
+        <div class="gallery-organic-label">Évacuation</div>
+      </div>
+      <div class="gallery-organic-item">
+        <img src="assets/images/photo4.png" alt="Broyeur professionnel Eschlböck" loading="lazy" decoding="async">
+        <div class="gallery-organic-label">Matériel</div>
+      </div>
+    </a>
+
+    <!-- CTA voir toutes les réalisations -->
+    <div style="text-align:center;margin-top:3rem;" class="reveal">
+      <a href="realisations.html" class="btn-secondary" style="font-size:0.9rem;">
+        Voir toutes nos réalisations
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Wave Divider -->
+<div class="wave-divider">
+  <svg viewBox="0 0 1440 100" preserveAspectRatio="none" style="height: 80px;">
+    <path fill="#0e1e0e" d="M0,50 C360,100 720,10 1080,70 C1260,90 1380,40 1440,50 L1440,100 L0,100 Z" opacity="0.5"/>
+    <path fill="#0c1a0c" d="M0,40 C200,80 400,20 600,60 C800,100 1000,30 1200,70 C1350,90 1420,50 1440,55 L1440,100 L0,100 Z"/>
+  </svg>
+</div>
+
+<!-- ============ ZONES ============ -->
+<section class="zones" id="zones">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Zone d'intervention</span>
+      <h2 class="section-title">Nous intervenons dans<br>tout le <em>bocage normand</em></h2>
+      <p class="section-desc">Basés à Flers (61), nous couvrons un large périmètre dans l'Orne, la Manche et la Mayenne.</p>
+    </div>
+    <div class="zones-content">
+      <div class="reveal">
+        <ul class="zones-list">
+          <li><span class="zone-dot"></span>Flers <small style="color:#39ff1480; margin-left:auto; font-size:0.7rem;">SIÈGE</small></li>
+          <li><span class="zone-dot"></span>Condé-en-Normandie</li>
+          <li><span class="zone-dot"></span>Vire-Normandie</li>
+          <li><span class="zone-dot"></span>Bagnoles-de-l'Orne</li>
+          <li><span class="zone-dot"></span>Sées</li>
+          <li><span class="zone-dot"></span>Domfront en Poiraie</li>
+          <li><span class="zone-dot"></span>Mayenne</li>
+          <li><span class="zone-dot"></span>Mortain-Bocage</li>
+          <li><span class="zone-dot"></span>Barenton</li>
+          <li><span class="zone-dot"></span>Saint-Lô</li>
+          <li><span class="zone-dot"></span>Argentan</li>
+        </ul>
+      </div>
+      <div class="zones-map reveal reveal-delay-2">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d42000!2d-0.5743!3d48.7479!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x480ed7b4db35e2a1%3A0x40c14484fbceaf0!2sFlers!5e0!3m2!1sfr!2sfr!4v1700000000000" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Carte de Flers, Normandie"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Wave Divider -->
+<div class="wave-divider">
+  <svg viewBox="0 0 1440 100" preserveAspectRatio="none" style="height: 80px;">
+    <path fill="#122412" d="M0,30 C300,90 600,10 900,60 C1100,85 1300,25 1440,50 L1440,100 L0,100 Z" opacity="0.5"/>
+    <path fill="#0c1a0c" d="M0,60 C200,20 400,80 600,40 C800,10 1000,70 1200,30 C1350,10 1420,50 1440,45 L1440,100 L0,100 Z"/>
+  </svg>
+</div>
+
+<!-- ============ TRUST / TESTIMONIALS ============ -->
+<section class="trust" id="trust">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Témoignages</span>
+      <h2 class="section-title">La confiance de<br>nos <em>clients</em></h2>
+      <p class="section-desc">Depuis plus de 30 ans, nous construisons des relations durables avec nos clients. Voici ce qu'ils disent de nous.</p>
+    </div>
+    <div class="trust-cards">
+      <div class="trust-card reveal-left reveal-delay-1">
+        <div class="trust-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p>Olivier et son équipe ont élagué nos trois tilleuls centenaires en bordure de route. Travail soigné, les arbres ont retrouvé une belle forme sans être dénaturés. Le camion grue a permis d'évacuer toutes les branches en une demi-journée. On les rappelle chaque année depuis 2019.</p>
+        <span class="trust-author">Marie D. — Flers (61)</span>
+      </div>
+      <div class="trust-card reveal-right reveal-delay-2">
+        <div class="trust-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p>Après la tempête Ciaran, un gros chêne menaçait de tomber sur notre toiture. ORN'ELAGAGE est intervenu en urgence sous 48h pour l'abattage. Résultat impeccable : pas une tuile abîmée, le terrain laissé propre. Le broyeur a tout nettoyé sur place. Prix honnête et devis respecté.</p>
+        <span class="trust-author">Jean-Pierre L. — Condé-sur-Noireau (14)</span>
+      </div>
+      <div class="trust-card reveal-left reveal-delay-3">
+        <div class="trust-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p>ORN'ELAGAGE entretient notre propriété de 8 000 m² depuis plus de 10 ans : taille des haies de thuyas, élagage des pommiers et débroussaillage du fond de jardin. Toujours ponctuels, ils connaissent notre terrain par c&oelig;ur. Rapport qualité-prix imbattable dans le secteur.</p>
+        <span class="trust-author">Françoise M. — Domfront-en-Poiraie (61)</span>
+      </div>
+      <div class="trust-card reveal-right reveal-delay-4">
+        <div class="trust-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p>Nous avons fait appel à ORN'ELAGAGE pour l'entretien des espaces verts de notre lotissement à Tinchebray. La nacelle SkyTrim a permis d'atteindre les branches hautes en toute sécurité. Devis clair, intervention rapide, équipe sympathique. Recommandé par la mairie, et on comprend pourquoi.</p>
+        <span class="trust-author">Patrick R. — Tinchebray-Bocage (61)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Wave Divider -->
+<div class="wave-divider">
+  <svg viewBox="0 0 1440 100" preserveAspectRatio="none" style="height: 80px;">
+    <path fill="#0e1e0e" d="M0,70 C180,20 360,90 540,40 C720,0 900,80 1080,30 C1200,10 1350,60 1440,40 L1440,100 L0,100 Z" opacity="0.5"/>
+    <path fill="#0c1a0c" d="M0,50 C240,90 480,20 720,60 C960,90 1200,30 1440,70 L1440,100 L0,100 Z"/>
+  </svg>
+</div>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Contactez-nous</span>
+      <h2 class="section-title">Demandez votre <em>devis gratuit</em></h2>
+      <p class="section-desc">Nous vous répondons sous 48h. Décrivez-nous votre projet et nous vous proposerons une solution adaptée.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="contact-info-card">
+          <div class="contact-info-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#39ff14" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div>
+            <h4>Téléphone</h4>
+            <a href="tel:0675798936">06 75 79 89 36</a><br>
+            <a href="tel:0233655586">02 33 65 55 86</a>
+          </div>
+        </div>
+        <div class="contact-info-card">
+          <div class="contact-info-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#39ff14" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div>
+            <h4>Email</h4>
+            <a href="mailto:ornelagage@gmail.com">ornelagage@gmail.com</a>
+          </div>
+        </div>
+        <div class="contact-info-card">
+          <div class="contact-info-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#39ff14" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <h4>Adresse</h4>
+            <p>ZA Les Coudrettes<br>364 Rue René Prieur<br>61100 Flers</p>
+          </div>
+        </div>
+        <div class="contact-info-card">
+          <div class="contact-info-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#39ff14" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+          </div>
+          <div>
+            <h4>Horaires</h4>
+            <p>Lun - Ven : 09h-12h / 13h30-17h30</p>
+          </div>
+        </div>
+        <div class="contact-info-card">
+          <div class="contact-info-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#39ff14" stroke-width="1.5"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </div>
+          <div>
+            <h4>Facebook</h4>
+            <a href="https://www.facebook.com/Ornelagage" target="_blank" rel="noopener" aria-label="Suivez ORN'ELAGAGE sur Facebook">Suivez-nous sur Facebook</a>
+          </div>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <form class="contact-form" action="mailto:ornelagage@gmail.com" method="post" enctype="text/plain">
+          <div class="form-row">
+            <div class="form-group">
+              <input type="text" id="nom" name="nom" placeholder=" " required>
+              <label for="nom">Nom</label>
+            </div>
+            <div class="form-group">
+              <input type="text" id="prenom" name="prenom" placeholder=" " required>
+              <label for="prenom">Prénom</label>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <input type="email" id="email" name="email" placeholder=" " required>
+              <label for="email">Email</label>
+            </div>
+            <div class="form-group">
+              <input type="tel" id="tel" name="tel" placeholder=" ">
+              <label for="tel">Téléphone</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <select id="service" name="service">
+              <option value="">-- Choisissez un service --</option>
+              <option value="taille-haies">Taille de haies</option>
+              <option value="elagage">Élagage & Émondage</option>
+              <option value="abattage">Abattage d'arbres</option>
+              <option value="debroussaillage">Débroussaillage</option>
+              <option value="entretien-jardins">Entretien de jardins</option>
+              <option value="broyage">Broyage</option>
+              <option value="evacuation">Évacuation déchets verts</option>
+              <option value="entretien-terrains">Entretien de terrains</option>
+              <option value="autre">Autre demande</option>
+            </select>
+            <label for="service">Service souhaité</label>
+          </div>
+          <div class="form-group">
+            <textarea id="message" name="message" placeholder=" " required></textarea>
+            <label for="message">Message</label>
+          </div>
+          <button type="submit" class="btn-primary form-submit" aria-label="Envoyer ma demande de devis">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22,2 15,22 11,13 2,9"/></svg>
+            Envoyer ma demande
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Wave Divider -->
+<div class="wave-divider">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="none" style="height: 50px;">
+    <path fill="#0c1a0c" d="M0,20 C360,60 720,0 1080,40 C1260,55 1380,20 1440,30 L1440,60 L0,60 Z"/>
+  </svg>
+</div>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer" role="contentinfo">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img src="assets/logo.svg" alt="Logo ORN'ELAGAGE, spécialiste élagage à Flers">
+      <p>Spécialiste de l'élagage, de l'abattage et de l'entretien d'espaces verts en Normandie depuis plus de 30 ans. Votre patrimoine arboré entre de bonnes mains.</p>
+      <div class="footer-social">
+        <a href="https://www.facebook.com/Ornelagage" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+        <a href="mailto:ornelagage@orange.fr" aria-label="Email">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </a>
+        <a href="tel:0233655586" aria-label="Téléphone">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div>
+      <h4>Services</h4>
+      <ul>
+        <li><a href="taille-haies.html">Taille de haies</a></li>
+        <li><a href="elagage-emondage.html">Élagage & Émondage</a></li>
+        <li><a href="abattage.html">Abattage d'arbres</a></li>
+        <li><a href="debroussaillage.html">Débroussaillage</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Prestations</h4>
+      <ul>
+        <li><a href="entretien-jardins.html">Entretien de jardins</a></li>
+        <li><a href="broyage.html">Broyage</a></li>
+        <li><a href="evacuation-dechets.html">Évacuation déchets</a></li>
+        <li><a href="entretien-terrains.html">Entretien terrains</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:0675798936">06 75 79 89 36</a></li>
+        <li><a href="tel:0233655586">02 33 65 55 86</a></li>
+        <li><a href="mailto:ornelagage@orange.fr">ornelagage@orange.fr</a></li>
+        <li><a href="index.html#zones">Zone d'intervention</a></li>
+        <li><a href="realisations.html">Nos réalisations</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2024 ORN'ELAGAGE SAS — Tous droits réservés</p>
+    <p><a href="index.html">Accueil</a> · <a href="articles.html">Articles</a> · <a href="realisations.html">Réalisations</a></p>
+  </div>
+</footer>
+
+<!-- Back to Top Button -->
+<button class="back-to-top" id="backToTop" aria-label="Retour en haut">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<!-- ============ JAVASCRIPT ============ -->
+<script>
+// Loading screen
+document.addEventListener('DOMContentLoaded', () => {
+  setTimeout(() => {
+    document.getElementById('loadingScreen').classList.add('hidden');
+  }, 1000);
+});
+
+// Nav scroll effect
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Mobile nav toggle
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+navToggle.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+});
+// Close mobile nav on link click
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => navLinks.classList.remove('open'));
+});
+
+// Scroll reveal (includes testimonial slide classes)
+const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+reveals.forEach(el => observer.observe(el));
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+// Back to top button
+const backToTop = document.getElementById('backToTop');
+window.addEventListener('scroll', () => {
+  backToTop.classList.toggle('visible', window.scrollY > 500);
+});
+backToTop.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// Counter animation for stats
+const statNumbers = document.querySelectorAll('.stat-number[data-target]');
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      const target = parseInt(el.getAttribute('data-target'));
+      const suffix = el.getAttribute('data-suffix') || '';
+      const duration = 1500;
+      const start = performance.now();
+      const animate = (now) => {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.floor(eased * target) + suffix;
+        if (progress < 1) requestAnimationFrame(animate);
+      };
+      requestAnimationFrame(animate);
+      counterObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+statNumbers.forEach(el => counterObserver.observe(el));
+
+// Nav active state based on scroll position
+const sections = document.querySelectorAll('section[id]');
+const navLinksAll = document.querySelectorAll('.nav-links a[href^="#"]');
+const navActiveObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.getAttribute('id');
+      navLinksAll.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+}, { threshold: 0.3, rootMargin: '-80px 0px -50% 0px' });
+sections.forEach(section => navActiveObserver.observe(section));
+</script>
+
+</body>
+</html>

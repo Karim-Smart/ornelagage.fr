@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ORN'ELAGAGE - Élagage, Abattage & Entretien Paysager | Flers (61)</title>
+  <meta name="description" content="ORN'ELAGAGE, expert en élagage, abattage et entretien paysager à Flers. 30 ans d'expérience dans l'Orne. Devis gratuit : 02 33 65 55 86.">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg-deepest: #040804;
+      --bg-dark: #0a150a;
+      --bg-mid: #111e11;
+      --bg-card: rgba(12, 24, 12, 0.6);
+      --accent-green: #4a8c5c;
+      --accent-light: #6ecf8a;
+      --accent-bright: #22c55e;
+      --accent-moss: #3d7a4a;
+      --accent-gold: #c4a35a;
+      --text-warm: #e8e0d4;
+      --text-muted: rgba(232, 224, 212, 0.5);
+      --text-faint: rgba(232, 224, 212, 0.25);
+      --border-subtle: rgba(74, 140, 92, 0.1);
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      color: var(--text-warm); line-height: 1.6;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(74,140,92,0.04) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(196,163,90,0.02) 0%, transparent 50%),
+        var(--bg-deepest);
+    }
+
+    /* ═══════ GRAIN OVERLAY (premium texture) ═══════ */
+    .grain {
+      position: fixed; inset: 0; z-index: 9999; pointer-events: none;
+      opacity: 0.045; mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-repeat: repeat; background-size: 200px 200px;
+    }
+
+    /* ═══════ SVG TREE SILHOUETTES (background layers) ═══════ */
+    .trees-bg {
+      position: absolute; bottom: 0; left: 0; width: 100%; pointer-events: none;
+    }
+    .trees-far { color: rgba(8,18,8,0.5); }
+    .trees-near { color: rgba(4,10,4,0.8); }
+
+    /* ═══════ ORGANIC DIVIDER ═══════ */
+    .organic-divider { line-height: 0; margin-top: -1px; position: relative; z-index: 2; }
+    .organic-divider svg { display: block; width: 100%; height: 80px; }
+    .organic-divider-up { transform: scaleY(-1); margin-bottom: -1px; margin-top: 0; }
+
+    /* ═══════ HEADER ═══════ */
+    .header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: transparent; transition: all 0.5s ease;
+    }
+    .header.scrolled {
+      background: rgba(4,8,4,0.92);
+      backdrop-filter: blur(20px) saturate(1.4);
+      -webkit-backdrop-filter: blur(20px) saturate(1.4);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .header-inner {
+      max-width: 1400px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 3rem;
+    }
+    .logo-link { display: flex; align-items: center; text-decoration: none; }
+    .logo { height: 40px; filter: brightness(0) invert(1); opacity: 0.9; }
+    .nav { display: flex; gap: 0.15rem; align-items: center; }
+    .nav a {
+      text-decoration: none; color: var(--text-muted);
+      font-size: 0.84rem; font-weight: 500; padding: 0.5rem 1rem;
+      border-radius: 0.5rem; transition: all 0.3s;
+    }
+    .nav a:hover { color: var(--text-warm); }
+    .nav-cta {
+      color: var(--accent-light) !important;
+      padding: 0.55rem 1.4rem !important; border-radius: 50px !important;
+      font-weight: 700 !important; margin-left: 0.5rem !important;
+      border: 1px solid rgba(74,140,92,0.3) !important;
+      background: transparent !important;
+    }
+    .nav-cta:hover { background: var(--accent-green) !important; color: var(--bg-deepest) !important; border-color: var(--accent-green) !important; }
+    .menu-toggle { display: none; background: none; border: none; cursor: pointer; padding: 0.5rem; z-index: 101; }
+    .menu-toggle span { display: block; width: 24px; height: 2px; background: var(--text-warm); margin: 5px 0; transition: all 0.3s; border-radius: 2px; }
+    .menu-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .menu-toggle.active span:nth-child(2) { opacity: 0; }
+    .menu-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(6px, -6px); }
+
+    /* ═══════ HERO — split noir/image ═══════ */
+    .hero { display: flex; min-height: 100vh; position: relative; }
+    .hero-black {
+      flex: 1; background: var(--bg-deepest);
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 8rem 5rem 5rem 6rem;
+      position: relative; z-index: 2; overflow: hidden;
+    }
+    /* radial glow subtil derrière le texte */
+    .hero-black::before {
+      content: ''; position: absolute;
+      top: 30%; left: 30%; width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(74,140,92,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-logo { height: 55px; filter: brightness(0) invert(1); opacity: 0.8; margin-bottom: 3rem; position: relative; }
+    .hero-label {
+      display: inline-flex; align-items: center; gap: 0.75rem;
+      color: var(--accent-green); font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1.5rem;
+      position: relative;
+    }
+    .hero-label .line { width: 40px; height: 1px; background: var(--accent-moss); }
+    .hero-black h1 {
+      font-family: var(--font-display); font-size: 3.8rem; font-weight: 900;
+      color: var(--text-warm); line-height: 1.08; margin-bottom: 1.5rem;
+      position: relative;
+    }
+    .hero-black h1 .accent { color: var(--accent-light); }
+    .hero-desc {
+      font-size: 0.98rem; color: var(--text-faint);
+      margin-bottom: 2.5rem; max-width: 400px; line-height: 1.85;
+      position: relative;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 4rem; position: relative; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.9rem 1.85rem; border-radius: 50px;
+      font-size: 0.88rem; font-weight: 700; text-decoration: none;
+      transition: all 0.35s ease; border: none; cursor: pointer;
+      font-family: var(--font-body);
+    }
+    .btn svg { width: 16px; height: 16px; }
+    .btn-green { background: var(--accent-bright); color: var(--bg-deepest); }
+    .btn-green:hover { background: var(--accent-light); transform: translateY(-2px); box-shadow: 0 0 40px rgba(34,197,94,0.15); }
+    .btn-outline { background: transparent; color: var(--text-muted); border: 1px solid rgba(232,224,212,0.1); }
+    .btn-outline:hover { color: var(--text-warm); border-color: rgba(232,224,212,0.25); }
+    .hero-stats { display: flex; gap: 3.5rem; position: relative; }
+    .hero-stat .num {
+      font-family: var(--font-display); font-size: 2.2rem; font-weight: 900;
+      color: var(--text-warm); line-height: 1;
+    }
+    .hero-stat .lbl {
+      font-size: 0.65rem; color: var(--text-faint); font-weight: 600;
+      margin-top: 0.3rem; text-transform: uppercase; letter-spacing: 0.1em;
+    }
+
+    .hero-image { flex: 1; position: relative; overflow: hidden; }
+    .hero-image img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      animation: slowZoom 25s ease-in-out infinite alternate;
+    }
+    @keyframes slowZoom { 0% { transform: scale(1); } 100% { transform: scale(1.12); } }
+    /* duotone green overlay on the image */
+    .hero-image::before {
+      content: ''; position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(90deg,
+        var(--bg-deepest) 0%,
+        rgba(4,8,4,0.6) 30%,
+        rgba(10,30,10,0.25) 100%
+      );
+    }
+    .hero-image::after {
+      content: ''; position: absolute; inset: 0; z-index: 2;
+      background:
+        linear-gradient(to top, var(--bg-deepest) 0%, transparent 25%),
+        linear-gradient(to bottom, rgba(4,8,4,0.4) 0%, transparent 15%);
+    }
+    /* tree silhouettes at the bottom of hero image */
+    .hero-trees {
+      position: absolute; bottom: 0; left: 0; right: 0; z-index: 3;
+      pointer-events: none;
+    }
+
+    /* ═══════ ARTICLE BLOCKS — alternating ═══════ */
+    .article-block {
+      display: grid; grid-template-columns: 1fr 1fr;
+      min-height: 75vh; position: relative;
+    }
+    .article-block.reverse .article-img { order: 2; }
+    .article-block.reverse .article-content { order: 1; }
+    .article-img { position: relative; overflow: hidden; }
+    .article-img img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 1s ease;
+    }
+    .article-block:hover .article-img img { transform: scale(1.04); }
+    /* duotone effect on article images */
+    .article-img::before {
+      content: ''; position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(135deg, rgba(10,30,10,0.6), rgba(4,8,4,0.3));
+      mix-blend-mode: multiply;
+    }
+    .article-img::after {
+      content: ''; position: absolute; inset: 0; z-index: 2;
+      background: rgba(74,140,92,0.08);
+      mix-blend-mode: screen;
+    }
+    .article-content {
+      background: var(--bg-deepest); display: flex; flex-direction: column;
+      justify-content: center; padding: 5rem;
+      position: relative; overflow: hidden;
+    }
+    /* subtle glow */
+    .article-content::before {
+      content: ''; position: absolute;
+      top: 50%; right: 0; width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(74,140,92,0.04) 0%, transparent 70%);
+      pointer-events: none; transform: translateY(-50%);
+    }
+    .article-block.reverse .article-content::before { right: auto; left: 0; }
+    .article-label {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      color: var(--accent-green); font-size: 0.65rem; font-weight: 700;
+      letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1.25rem;
+      position: relative;
+    }
+    .article-label .dot { width: 5px; height: 5px; background: var(--accent-bright); border-radius: 50%; }
+    .article-content h2 {
+      font-family: var(--font-display); font-size: 2.5rem; font-weight: 800;
+      color: var(--text-warm); line-height: 1.12; margin-bottom: 1.25rem;
+      position: relative;
+    }
+    .article-content h2 .accent { color: var(--accent-light); }
+    .article-content > p {
+      color: var(--text-faint); font-size: 0.92rem;
+      line-height: 1.85; margin-bottom: 0.75rem; max-width: 460px;
+      position: relative;
+    }
+    .article-list {
+      list-style: none; margin: 1.25rem 0 1.75rem; display: flex;
+      flex-direction: column; gap: 0.5rem; position: relative;
+    }
+    .article-list li {
+      display: flex; align-items: center; gap: 0.7rem;
+      color: var(--text-muted); font-size: 0.85rem; font-weight: 500;
+    }
+    .article-list li svg { width: 15px; height: 15px; color: var(--accent-green); flex-shrink: 0; }
+    .article-link {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      color: var(--accent-light); font-size: 0.82rem; font-weight: 700;
+      text-decoration: none; transition: gap 0.3s; position: relative;
+    }
+    .article-link:hover { gap: 0.9rem; }
+    .article-link svg { width: 15px; height: 15px; }
+    .article-stats {
+      display: flex; gap: 2.5rem; margin-top: 2.5rem;
+      padding-top: 2rem; border-top: 1px solid var(--border-subtle);
+      position: relative;
+    }
+    .article-stats .stat-num {
+      font-family: var(--font-display); font-size: 1.8rem; font-weight: 900;
+      color: var(--accent-light); line-height: 1;
+    }
+    .article-stats .stat-lbl {
+      font-size: 0.65rem; color: var(--text-faint); font-weight: 600;
+      margin-top: 0.2rem; text-transform: uppercase; letter-spacing: 0.08em;
+    }
+
+    /* ═══════ SERVICES GRID ═══════ */
+    .services-section {
+      background: var(--bg-dark); padding: 7rem 3rem;
+      position: relative; overflow: hidden;
+    }
+    .services-section .container { max-width: 1400px; margin: 0 auto; position: relative; z-index: 2; }
+    .section-header { text-align: center; margin-bottom: 4.5rem; }
+    .section-label {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      color: var(--accent-green); font-size: 0.65rem; font-weight: 700;
+      letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1.25rem;
+    }
+    .section-label .dot { width: 5px; height: 5px; background: var(--accent-bright); border-radius: 50%; }
+    .section-header h2 {
+      font-family: var(--font-display); font-size: 2.8rem;
+      font-weight: 800; color: var(--text-warm); margin-bottom: 1rem; line-height: 1.15;
+    }
+    .section-header p { font-size: 0.95rem; color: var(--text-faint); max-width: 500px; margin: 0 auto; line-height: 1.7; }
+    .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.15rem; }
+    .service-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px) saturate(1.3);
+      -webkit-backdrop-filter: blur(12px) saturate(1.3);
+      border-radius: 1.25rem;
+      padding: 2rem 1.4rem; text-align: center;
+      border: 1px solid var(--border-subtle);
+      transition: all 0.4s ease; position: relative; overflow: hidden;
+    }
+    .service-card::after {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 1px; background: linear-gradient(90deg, transparent, var(--accent-green), transparent);
+      opacity: 0; transition: opacity 0.4s;
+    }
+    .service-card:hover::after { opacity: 1; }
+    .service-card:hover {
+      transform: translateY(-4px); border-color: rgba(74,140,92,0.2);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4), 0 0 30px rgba(74,140,92,0.05);
+    }
+    .service-icon {
+      width: 52px; height: 52px; border-radius: 0.9rem;
+      background: rgba(74,140,92,0.08); color: var(--accent-green);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.15rem; border: 1px solid rgba(74,140,92,0.1);
+      transition: all 0.4s;
+    }
+    .service-card:hover .service-icon {
+      background: var(--accent-green); color: var(--bg-deepest); border-color: transparent;
+      box-shadow: 0 0 20px rgba(74,140,92,0.2);
+    }
+    .service-card h3 { font-size: 0.9rem; font-weight: 700; color: var(--text-warm); margin-bottom: 0.5rem; }
+    .service-card p { font-size: 0.78rem; color: var(--text-faint); line-height: 1.6; }
+
+    /* ═══════ PHOTO STRIP ═══════ */
+    .photo-strip { padding: 5rem 0; background: var(--bg-deepest); overflow: hidden; position: relative; }
+    .photo-strip .section-header { padding: 0 3rem; }
+    .photo-scroll { display: flex; gap: 1.15rem; padding: 0 2rem; animation: photoScroll 50s linear infinite; }
+    @keyframes photoScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    .photo-scroll:hover { animation-play-state: paused; }
+    .photo-card {
+      flex-shrink: 0; width: 300px; border-radius: 1rem;
+      overflow: hidden; position: relative; cursor: pointer;
+    }
+    .photo-card img {
+      width: 100%; height: 220px; object-fit: cover; display: block;
+      transition: transform 0.6s;
+    }
+    .photo-card:hover img { transform: scale(1.06); }
+    .photo-card::before {
+      content: ''; position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(to top, rgba(4,8,4,0.85) 0%, transparent 50%);
+    }
+    .photo-card span {
+      position: absolute; bottom: 1rem; left: 1.25rem; z-index: 2;
+      color: var(--text-warm); font-weight: 600; font-size: 0.8rem;
+    }
+
+    /* ═══════ ZONES ═══════ */
+    .zones-section { background: var(--bg-dark); padding: 7rem 3rem; position: relative; overflow: hidden; }
+    .zones-section .container { max-width: 1400px; margin: 0 auto; position: relative; z-index: 2; }
+    .zones-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+    .zone-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; }
+    .zone-item {
+      display: flex; align-items: center; gap: 0.5rem;
+      padding: 0.75rem 0.9rem; background: var(--bg-card);
+      backdrop-filter: blur(8px);
+      border-radius: 0.7rem; transition: all 0.3s;
+      border: 1px solid var(--border-subtle);
+    }
+    .zone-item:hover { border-color: rgba(74,140,92,0.25); transform: translateX(3px); }
+    .zone-item svg { width: 13px; height: 13px; color: var(--accent-green); flex-shrink: 0; }
+    .zone-item span { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); }
+    .zone-item.siege { background: rgba(74,140,92,0.15); border-color: rgba(74,140,92,0.25); }
+    .zone-item.siege span { color: var(--text-warm); }
+    .zone-item.siege svg { color: var(--accent-light); }
+    .map-wrap {
+      border-radius: 1.15rem; overflow: hidden; height: 420px;
+      border: 1px solid var(--border-subtle);
+    }
+    .map-wrap iframe { width: 100%; height: 100%; border: none; filter: invert(0.9) hue-rotate(180deg) saturate(0.3); }
+
+    /* ═══════ CTA ═══════ */
+    .cta-block { display: grid; grid-template-columns: 1fr 1fr; min-height: 50vh; }
+    .cta-img { position: relative; overflow: hidden; }
+    .cta-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cta-img::before { content:''; position:absolute; inset:0; z-index:1; background: rgba(10,30,10,0.4); mix-blend-mode: multiply; }
+    .cta-content {
+      background: var(--bg-deepest); display: flex; flex-direction: column;
+      justify-content: center; align-items: center; text-align: center;
+      padding: 5rem 4rem; position: relative; overflow: hidden;
+    }
+    .cta-content::before {
+      content:''; position: absolute; top: 50%; left: 50%;
+      width: 400px; height: 400px; transform: translate(-50%,-50%);
+      background: radial-gradient(circle, rgba(74,140,92,0.05), transparent 70%);
+      pointer-events: none;
+    }
+    .cta-content h2 {
+      font-family: var(--font-display); font-size: 2.4rem;
+      font-weight: 800; color: var(--text-warm); margin-bottom: 1rem; position: relative;
+    }
+    .cta-content p { color: var(--text-faint); font-size: 0.95rem; margin-bottom: 2.5rem; line-height: 1.7; max-width: 380px; position: relative; }
+    .cta-btns { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; position: relative; }
+
+    /* ═══════ CONTACT ═══════ */
+    .contact-section { background: var(--bg-deepest); padding: 7rem 3rem; position: relative; overflow: hidden; }
+    .contact-section .container { max-width: 1400px; margin: 0 auto; position: relative; z-index: 2; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3rem; }
+    .contact-cards { display: flex; flex-direction: column; gap: 0.9rem; }
+    .contact-card {
+      display: flex; align-items: flex-start; gap: 1rem;
+      background: var(--bg-card); backdrop-filter: blur(12px);
+      padding: 1.25rem 1.4rem; border-radius: 1rem;
+      border: 1px solid var(--border-subtle); transition: all 0.3s;
+    }
+    .contact-card:hover { border-color: rgba(74,140,92,0.2); transform: translateX(4px); }
+    .contact-card .ic {
+      width: 42px; height: 42px; border-radius: 0.7rem;
+      background: rgba(74,140,92,0.08); color: var(--accent-green);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; border: 1px solid rgba(74,140,92,0.1);
+    }
+    .contact-card h4 { font-size: 0.8rem; font-weight: 700; color: var(--text-warm); margin-bottom: 0.15rem; }
+    .contact-card p, .contact-card a { font-size: 0.85rem; color: var(--text-faint); text-decoration: none; line-height: 1.6; }
+    .contact-card a:hover { color: var(--accent-light); }
+    .contact-form {
+      background: var(--bg-card); backdrop-filter: blur(12px);
+      padding: 2.25rem; border-radius: 1.15rem;
+      border: 1px solid var(--border-subtle);
+    }
+    .contact-form h3 {
+      font-family: var(--font-display); font-size: 1.5rem;
+      font-weight: 800; color: var(--text-warm); margin-bottom: 0.35rem;
+    }
+    .contact-form > p { color: var(--text-faint); font-size: 0.82rem; margin-bottom: 1.5rem; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; }
+    .form-group { margin-bottom: 0.15rem; }
+    .form-group.full { grid-column: span 2; }
+    .form-group label {
+      display: block; font-size: 0.72rem; font-weight: 700;
+      color: var(--text-muted); margin-bottom: 0.3rem; letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 0.75rem 1rem; border-radius: 0.7rem;
+      border: 1px solid var(--border-subtle); font-size: 0.85rem;
+      font-family: var(--font-body); transition: all 0.25s;
+      background: rgba(255,255,255,0.02); color: var(--text-warm);
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline: none; border-color: var(--accent-green);
+      box-shadow: 0 0 0 3px rgba(74,140,92,0.1);
+    }
+    .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(232,224,212,0.15); }
+    .form-group select { color: var(--text-faint); }
+    .form-group select option { background: var(--bg-dark); color: var(--text-warm); }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .btn-submit {
+      width: 100%; padding: 0.95rem; border: none; border-radius: 50px;
+      background: var(--accent-bright); color: var(--bg-deepest);
+      font-size: 0.9rem; font-weight: 700;
+      cursor: pointer; transition: all 0.35s; font-family: var(--font-body);
+    }
+    .btn-submit:hover { background: var(--accent-light); transform: translateY(-2px); box-shadow: 0 0 30px rgba(34,197,94,0.12); }
+
+    /* ═══════ FOOTER ═══════ */
+    .footer {
+      background: var(--bg-dark); color: var(--text-faint);
+      padding: 4rem 3rem 2rem; border-top: 1px solid var(--border-subtle);
+      position: relative; overflow: hidden;
+    }
+    .footer-grid {
+      max-width: 1400px; margin: 0 auto; position: relative; z-index: 2;
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1.2fr; gap: 3rem;
+    }
+    .footer h4 { color: var(--accent-green); font-size: 0.72rem; font-weight: 700; margin-bottom: 1.25rem; text-transform: uppercase; letter-spacing: 0.1em; }
+    .footer p { font-size: 0.8rem; line-height: 1.8; }
+    .footer-logo { height: 32px; filter: brightness(0) invert(1); opacity: 0.4; margin-bottom: 1rem; }
+    .footer ul { list-style: none; }
+    .footer ul li { margin-bottom: 0.45rem; }
+    .footer ul a { text-decoration: none; color: rgba(232,224,212,0.2); font-size: 0.8rem; transition: all 0.25s; }
+    .footer ul a:hover { color: var(--accent-light); padding-left: 3px; }
+    .footer-bottom {
+      max-width: 1400px; margin: 3rem auto 0; padding-top: 1.5rem;
+      border-top: 1px solid var(--border-subtle); position: relative; z-index: 2;
+      display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem;
+    }
+    .footer-social { display: flex; gap: 0.5rem; }
+    .footer-social a {
+      width: 34px; height: 34px; border-radius: 0.5rem;
+      background: rgba(74,140,92,0.06); color: var(--text-faint);
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none; transition: all 0.3s; border: 1px solid var(--border-subtle);
+    }
+    .footer-social a:hover { color: var(--accent-light); border-color: rgba(74,140,92,0.3); }
+
+    /* ═══════ ANIMATIONS ═══════ */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-left { opacity: 0; transform: translateX(-30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+    .reveal-right { opacity: 0; transform: translateX(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+    /* ═══════ RESPONSIVE ═══════ */
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-black h1 { font-size: 3rem; }
+      .hero-black { padding: 8rem 3rem 4rem; }
+      .article-content { padding: 3.5rem 3rem; }
+      .article-content h2 { font-size: 2.1rem; }
+    }
+    @media (max-width: 768px) {
+      .menu-toggle { display: block; }
+      .nav {
+        position: fixed; top: 0; right: -100%; width: 80%; height: 100vh;
+        background: var(--bg-deepest); flex-direction: column;
+        padding: 6rem 2rem 2rem; gap: 0.5rem;
+        transition: right 0.35s ease; z-index: 100;
+        border-left: 1px solid var(--border-subtle);
+      }
+      .nav.open { right: 0; }
+      .nav a { font-size: 1.1rem; padding: 0.85rem 1rem; }
+      .hero { flex-direction: column; }
+      .hero-black { padding: 7rem 1.5rem 3rem; }
+      .hero-image { height: 50vh; }
+      .hero-image::before { background: linear-gradient(to bottom, var(--bg-deepest) 0%, transparent 40%); }
+      .hero-black h1 { font-size: 2.3rem; }
+      .hero-stats { gap: 2rem; }
+      .article-block { grid-template-columns: 1fr; min-height: auto; }
+      .article-block.reverse .article-img { order: 0; }
+      .article-block.reverse .article-content { order: 0; }
+      .article-img { height: 50vh; }
+      .article-content { padding: 3rem 1.5rem; }
+      .services-section, .zones-section, .contact-section { padding: 5rem 1.5rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      .zones-grid { grid-template-columns: 1fr; }
+      .cta-block { grid-template-columns: 1fr; }
+      .cta-img { height: 40vh; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-group.full { grid-column: span 1; }
+      .footer { padding: 4rem 1.5rem 2rem; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+      .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+      .section-header h2 { font-size: 2rem; }
+      .organic-divider svg { height: 50px; }
+    }
+    @media (max-width: 480px) {
+      .footer-grid { grid-template-columns: 1fr; }
+      .hero-stats { flex-direction: column; gap: 1.5rem; }
+      .zone-list { grid-template-columns: 1fr; }
+      .article-stats { flex-direction: column; gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Global grain texture overlay -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ════ HEADER ════ -->
+  <header class="header" id="header">
+    <div class="header-inner">
+      <a href="#" class="logo-link"><img src="assets/logo.svg" alt="ORN'ELAGAGE" class="logo"></a>
+      <nav class="nav" id="nav">
+        <a href="#services">Services</a>
+        <a href="#apropos">À propos</a>
+        <a href="articles.html">Articles</a>
+        <a href="#zones">Zones</a>
+        <a href="#contact" class="nav-cta">Devis gratuit</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- ════ HERO ════ -->
+  <section class="hero" id="hero">
+    <div class="hero-black">
+      <img src="assets/logo.svg" alt="ORN'ELAGAGE" class="hero-logo">
+      <div class="hero-label"><span class="line"></span> Depuis plus de 30 ans</div>
+      <h1>L'art de <span class="accent">l'élagage</span> au service de votre paysage</h1>
+      <p class="hero-desc">Taille, abattage, débroussaillage, entretien — notre équipe d'experts transforme vos espaces verts avec passion et savoir-faire.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn btn-green">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          02 33 65 55 86
+        </a>
+        <a href="#services" class="btn btn-outline">Découvrir nos services</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="num">30+</div><div class="lbl">Ans d'expérience</div></div>
+        <div class="hero-stat"><div class="num">11</div><div class="lbl">Communes</div></div>
+        <div class="hero-stat"><div class="num">8</div><div class="lbl">Services</div></div>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="assets/images/foret1.jpg" alt="Forêt normande">
+      <!-- Tree silhouettes at bottom -->
+      <svg class="hero-trees" viewBox="0 0 1440 200" preserveAspectRatio="none" style="height:180px;">
+        <path d="M0,200 L0,160 Q30,120 60,150 Q90,90 120,140 Q150,100 180,150 Q210,80 240,140 Q270,110 300,150 Q330,70 360,130 Q390,100 420,150 Q450,60 480,130 Q510,100 540,145 Q570,80 600,135 Q630,95 660,140 Q690,65 720,130 Q750,100 780,145 Q810,75 840,135 Q870,95 900,145 Q930,70 960,130 Q990,100 1020,145 Q1050,80 1080,135 Q1110,90 1140,140 Q1170,70 1200,130 Q1230,100 1260,145 Q1290,80 1320,135 Q1350,100 1380,145 Q1410,110 1440,140 L1440,200 Z" fill="rgba(4,8,4,1)"/>
+        <path d="M0,200 L0,170 Q40,140 80,160 Q120,110 160,155 Q200,130 240,160 Q280,100 320,150 Q360,125 400,160 Q440,90 480,145 Q520,120 560,155 Q600,95 640,145 Q680,115 720,155 Q760,90 800,145 Q840,120 880,155 Q920,100 960,150 Q1000,125 1040,155 Q1080,95 1120,145 Q1160,115 1200,155 Q1240,100 1280,150 Q1320,130 1360,155 Q1400,115 1440,150 L1440,200 Z" fill="rgba(4,8,4,0.7)"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Organic transition -->
+  <div class="organic-divider">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+      <path d="M0,30 Q180,70 360,25 Q540,0 720,35 Q900,65 1080,20 Q1260,0 1440,30 L1440,80 L0,80Z" fill="var(--bg-dark)"/>
+    </svg>
+  </div>
+
+  <!-- ════ ARTICLE 1 — Élagage ════ -->
+  <div class="article-block" id="services">
+    <div class="article-img reveal-left">
+      <img src="assets/images/elagage1.jpg" alt="Élagage professionnel">
+    </div>
+    <div class="article-content reveal-right">
+      <div class="article-label"><span class="dot"></span> Élagage & Émondage</div>
+      <h2>Des arbres <span class="accent">sains</span> et majestueux</h2>
+      <p>Nous redonnons forme et vigueur à vos arbres grâce à des techniques d'élagage respectueuses. Élimination des branches mortes, restructuration de la couronne, taille douce.</p>
+      <ul class="article-list">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Taille douce et raisonnée</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Émondage et haubanage</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Diagnostic phytosanitaire</li>
+      </ul>
+      <a href="#contact" class="article-link">Demander un devis <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+  </div>
+
+  <!-- ════ ARTICLE 2 — Abattage ════ -->
+  <div class="article-block reverse">
+    <div class="article-img reveal-right">
+      <img src="assets/images/arbre1.jpg" alt="Abattage d'arbre">
+    </div>
+    <div class="article-content reveal-left">
+      <div class="article-label"><span class="dot"></span> Abattage sécurisé</div>
+      <h2>L'abattage en toute <span class="accent">sécurité</span></h2>
+      <p>Arbres dangereux, malades ou trop envahissants — nous intervenons avec du matériel professionnel et des techniques maîtrisées pour un abattage propre et sécurisé.</p>
+      <ul class="article-list">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Évaluation préalable des risques</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Démontage en milieu contraint</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Broyage et évacuation inclus</li>
+      </ul>
+      <a href="#contact" class="article-link">Demander un devis <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+  </div>
+
+  <!-- Organic transition -->
+  <div class="organic-divider">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+      <path d="M0,40 Q240,80 480,30 Q720,0 960,40 Q1200,75 1440,25 L1440,80 L0,80Z" fill="var(--bg-dark)"/>
+    </svg>
+  </div>
+
+  <!-- ════ ARTICLE 3 — Débroussaillage ════ -->
+  <div class="article-block">
+    <div class="article-img reveal-left">
+      <img src="assets/images/debroussaillage.jpg" alt="Débroussaillage">
+    </div>
+    <div class="article-content reveal-right">
+      <div class="article-label"><span class="dot"></span> Débroussaillage</div>
+      <h2>Terrains envahis ? On s'en <span class="accent">occupe</span></h2>
+      <p>Remise en état de terrains, parcelles et friches. Nettoyage en profondeur avec évacuation des déchets verts vers les filières de recyclage agréées.</p>
+      <ul class="article-list">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Débroussaillage mécanique</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Fauchage et gyrobroyage</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Évacuation déchets verts</li>
+      </ul>
+      <a href="#contact" class="article-link">Demander un devis <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+  </div>
+
+  <!-- ════ ARTICLE 4 — Entretien ════ -->
+  <div class="article-block reverse">
+    <div class="article-img reveal-right">
+      <img src="assets/images/entretien1.jpg" alt="Entretien de jardin">
+    </div>
+    <div class="article-content reveal-left">
+      <div class="article-label"><span class="dot"></span> Entretien de jardins</div>
+      <h2>Des jardins toujours <span class="accent">impeccables</span></h2>
+      <p>Tonte, taille de haies, désherbage, plantations — un entretien régulier et soigné pour que vos espaces verts restent beaux en toute saison.</p>
+      <ul class="article-list">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Taille de haies toutes hauteurs</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Tonte et désherbage</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Contrats d'entretien annuels</li>
+      </ul>
+      <a href="#contact" class="article-link">Demander un devis <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+  </div>
+
+  <!-- Organic transition into services -->
+  <div class="organic-divider">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+      <path d="M0,50 Q360,0 720,45 Q1080,80 1440,20 L1440,80 L0,80Z" fill="var(--bg-dark)"/>
+    </svg>
+  </div>
+
+  <!-- ════ SERVICES GRID ════ -->
+  <section class="services-section">
+    <!-- Background tree silhouettes -->
+    <svg class="trees-bg trees-far" viewBox="0 0 1440 300" preserveAspectRatio="none" style="height:250px; opacity:0.15;">
+      <path d="M0,300 L0,220 Q60,160 120,210 Q180,120 240,200 Q300,150 360,210 Q420,100 480,200 Q540,160 600,210 Q660,110 720,195 Q780,140 840,205 Q900,120 960,200 Q1020,155 1080,205 Q1140,100 1200,195 Q1260,140 1320,210 Q1380,170 1440,200 L1440,300Z" fill="currentColor"/>
+    </svg>
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label"><span class="dot"></span> Nos prestations</div>
+        <h2>Tous nos services</h2>
+        <p>De la taille minutieuse à l'évacuation des déchets, une prise en charge complète.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card reveal"><div class="service-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></div><h3>Taille de haies</h3><p>Rendu net et esthétique pour toutes vos haies.</p></div>
+        <div class="service-card reveal"><div class="service-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22V8"/><path d="M5 12H2a10 10 0 0020 0h-3"/><path d="M8 5l4-3 4 3"/><path d="M8 5v3a4 4 0 008 0V5"/></svg></div><h3>Élagage</h3><p>Restructuration de la couronne et taille douce.</p></div>
+        <div class="service-card reveal"><div class="service-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22V2"/><path d="M17 8l-5-6-5 6"/><path d="M3 22h18"/><path d="M8 22l4-10 4 10"/></svg></div><h3>Abattage</h3><p>Abattage sécurisé d'arbres dangereux ou malades.</p></div>
+        <div class="service-card reveal"><div class="service-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22c-4.97 0-9-2.686-9-6v-4c0-3.314 4.03-6 9-6s9 2.686 9 6v4c0 3.314-4.03 6-9 6z"/></svg></div><h3>Débroussaillage</h3><p>Nettoyage de terrains envahis et parcelles.</p></div>
+        <div class="service-card reveal"><div class="service-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><h3>Entretien jardins</h3><p>Tonte, désherbage, plantations et suivi régulier.</p></div>
+        <div class="service-card reveal"><div class="service-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg></div><h3>Broyage</h3><p>Broyage de branches et souches, copeaux en paillage.</p></div>
+        <div class="service-card reveal"><div class="service-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><h3>Évacuation</h3><p>Transport des déchets verts vers les filières agréées.</p></div>
+        <div class="service-card reveal"><div class="service-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg></div><h3>Entretien terrains</h3><p>Fauchage, gyrobroyage et remise en état.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ ABOUT — article style ════ -->
+  <div class="article-block" id="apropos">
+    <div class="article-img reveal-left">
+      <img src="assets/images/paysage1.jpg" alt="Paysage normand">
+    </div>
+    <div class="article-content reveal-right">
+      <div class="article-label"><span class="dot"></span> À propos</div>
+      <h2>Plus de <span class="accent">30 ans</span> de passion pour la nature</h2>
+      <p>Depuis trois décennies, ORN'ELAGAGE accompagne les particuliers et professionnels de Flers et sa région. Notre équipe de paysagistes qualifiés allie savoir-faire traditionnel et matériel dernière génération.</p>
+      <p>Chaque arbre, chaque haie, chaque terrain mérite une attention particulière. C'est cette philosophie qui guide nos interventions au quotidien.</p>
+      <div class="article-stats">
+        <div><div class="stat-num">30+</div><div class="stat-lbl">Ans d'expérience</div></div>
+        <div><div class="stat-num">8</div><div class="stat-lbl">Services</div></div>
+        <div><div class="stat-num">11</div><div class="stat-lbl">Communes</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ PHOTO STRIP ════ -->
+  <div class="organic-divider-up organic-divider">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+      <path d="M0,30 Q360,70 720,20 Q1080,0 1440,40 L1440,80 L0,80Z" fill="var(--bg-deepest)"/>
+    </svg>
+  </div>
+  <div class="photo-strip">
+    <div class="section-header reveal">
+      <div class="section-label"><span class="dot"></span> Galerie</div>
+      <h2>Nos réalisations</h2>
+      <p>Un aperçu de nos interventions dans la région</p>
+    </div>
+    <div class="photo-scroll" id="photoScroll">
+      <div class="photo-card"><img src="assets/images/hero.jpg" alt="Taille"><span>Taille de haie — Flers</span></div>
+      <div class="photo-card"><img src="assets/images/debroussaillage.jpg" alt="Débroussaillage"><span>Débroussaillage</span></div>
+      <div class="photo-card"><img src="assets/images/entretien1.jpg" alt="Entretien"><span>Entretien de jardin</span></div>
+      <div class="photo-card"><img src="assets/images/jardin1.jpg" alt="Jardin"><span>Aménagement paysager</span></div>
+      <div class="photo-card"><img src="assets/images/foret1.jpg" alt="Élagage"><span>Élagage en forêt</span></div>
+      <div class="photo-card"><img src="assets/images/arbre1.jpg" alt="Arbre"><span>Entretien d'arbres</span></div>
+      <div class="photo-card"><img src="assets/images/entretien2.jpg" alt="Entretien"><span>Entretien de terrain</span></div>
+      <div class="photo-card"><img src="assets/images/paysage1.jpg" alt="Paysage"><span>Paysage normand</span></div>
+      <div class="photo-card"><img src="assets/images/hero.jpg" alt="Taille"><span>Taille de haie — Flers</span></div>
+      <div class="photo-card"><img src="assets/images/debroussaillage.jpg" alt="Débroussaillage"><span>Débroussaillage</span></div>
+      <div class="photo-card"><img src="assets/images/entretien1.jpg" alt="Entretien"><span>Entretien de jardin</span></div>
+      <div class="photo-card"><img src="assets/images/jardin1.jpg" alt="Jardin"><span>Aménagement paysager</span></div>
+      <div class="photo-card"><img src="assets/images/foret1.jpg" alt="Élagage"><span>Élagage en forêt</span></div>
+      <div class="photo-card"><img src="assets/images/arbre1.jpg" alt="Arbre"><span>Entretien d'arbres</span></div>
+      <div class="photo-card"><img src="assets/images/entretien2.jpg" alt="Entretien"><span>Entretien de terrain</span></div>
+      <div class="photo-card"><img src="assets/images/paysage1.jpg" alt="Paysage"><span>Paysage normand</span></div>
+    </div>
+  </div>
+
+  <!-- ════ ZONES ════ -->
+  <div class="organic-divider">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+      <path d="M0,45 Q240,10 480,50 Q720,80 960,30 Q1200,0 1440,35 L1440,80 L0,80Z" fill="var(--bg-dark)"/>
+    </svg>
+  </div>
+  <section class="zones-section" id="zones">
+    <svg class="trees-bg trees-far" viewBox="0 0 1440 250" preserveAspectRatio="none" style="height:200px; opacity:0.1;">
+      <path d="M0,250 L0,180 Q80,120 160,170 Q240,90 320,160 Q400,110 480,165 Q560,80 640,155 Q720,110 800,165 Q880,90 960,160 Q1040,120 1120,165 Q1200,85 1280,155 Q1360,110 1440,160 L1440,250Z" fill="currentColor"/>
+    </svg>
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label"><span class="dot"></span> Intervention</div>
+        <h2>Où nous intervenons</h2>
+        <p>Basés à Flers, nous couvrons un large périmètre dans l'Orne et les départements limitrophes.</p>
+      </div>
+      <div class="zones-grid">
+        <div class="reveal-left">
+          <div class="zone-list">
+            <div class="zone-item siege"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Flers (siège)</span></div>
+            <div class="zone-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Condé-en-Normandie</span></div>
+            <div class="zone-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Vire-Normandie</span></div>
+            <div class="zone-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Bagnoles-de-l'Orne</span></div>
+            <div class="zone-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Sées</span></div>
+            <div class="zone-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Domfront en Poiraie</span></div>
+            <div class="zone-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Mayenne</span></div>
+            <div class="zone-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Mortain-Bocage</span></div>
+            <div class="zone-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Barenton</span></div>
+            <div class="zone-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Saint-Lô</span></div>
+            <div class="zone-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Argentan</span></div>
+          </div>
+        </div>
+        <div class="map-wrap reveal-right">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2614.5!2d-0.5748343!3d48.7268339!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDjCsDQzJzM2LjYiTiAwwrAzNCcyOS40Ilc!5e0!3m2!1sfr!2sfr!4v1" allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ CTA ════ -->
+  <div class="cta-block">
+    <div class="cta-img"><img src="assets/images/nature1.jpg" alt="Nature normande"></div>
+    <div class="cta-content">
+      <h2>Un projet d'élagage ?</h2>
+      <p>Contactez notre équipe pour un devis gratuit et sans engagement. Intervention rapide dans toute la région.</p>
+      <div class="cta-btns">
+        <a href="tel:+33233655586" class="btn btn-green">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          Appeler maintenant
+        </a>
+        <a href="#contact" class="btn btn-outline">Formulaire de contact</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ CONTACT ════ -->
+  <div class="organic-divider">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+      <path d="M0,20 Q360,60 720,15 Q1080,0 1440,40 L1440,80 L0,80Z" fill="var(--bg-deepest)"/>
+    </svg>
+  </div>
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label"><span class="dot"></span> Contact</div>
+        <h2>Parlons de votre projet</h2>
+        <p>Devis gratuit sous 24h. N'hésitez pas à nous décrire vos besoins.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-cards reveal-left">
+          <div class="contact-card">
+            <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+            <div><h4>Téléphone</h4><a href="tel:+33233655586">02 33 65 55 86</a></div>
+          </div>
+          <div class="contact-card">
+            <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+            <div><h4>E-mail</h4><a href="mailto:ornelagage@gmail.com">ornelagage@gmail.com</a></div>
+          </div>
+          <div class="contact-card">
+            <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div><h4>Adresse</h4><p>ZA Les Coudrettes<br>364 Rue René Prieur<br>61100 Flers</p></div>
+          </div>
+          <div class="contact-card">
+            <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <div><h4>Horaires</h4><p>Lun - Ven : 09h - 12h | 13h30 - 17h30<br>Sam & Dim : Fermé</p></div>
+          </div>
+        </div>
+        <div class="contact-form reveal-right">
+          <h3>Demande de devis</h3>
+          <p>Remplissez le formulaire, nous vous répondons sous 24h.</p>
+          <form onsubmit="handleSubmit(event)">
+            <div class="form-grid">
+              <div class="form-group"><label for="nom">Nom *</label><input type="text" id="nom" name="nom" required placeholder="Votre nom"></div>
+              <div class="form-group"><label for="tel">Téléphone *</label><input type="tel" id="tel" name="telephone" required placeholder="06 12 34 56 78"></div>
+              <div class="form-group full"><label for="email">E-mail *</label><input type="email" id="email" name="email" required placeholder="votre@email.fr"></div>
+              <div class="form-group full"><label for="type">Type de demande</label>
+                <select id="type" name="demande"><option value="">Sélectionner...</option><option>Demande de devis</option><option>Renseignement</option><option>Intervention urgente</option><option>Autre</option></select>
+              </div>
+              <div class="form-group full"><label for="msg">Message</label><textarea id="msg" name="message" placeholder="Décrivez votre projet..."></textarea></div>
+              <div class="form-group full"><button type="submit" class="btn-submit">Envoyer ma demande</button></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ FOOTER ════ -->
+  <footer class="footer">
+    <!-- Tree silhouettes in footer background -->
+    <svg class="trees-bg trees-near" viewBox="0 0 1440 200" preserveAspectRatio="none" style="height:160px; opacity:0.06;">
+      <path d="M0,200 L0,140 Q60,90 120,130 Q180,60 240,120 Q300,80 360,130 Q420,50 480,120 Q540,80 600,125 Q660,55 720,115 Q780,75 840,125 Q900,50 960,120 Q1020,85 1080,125 Q1140,55 1200,115 Q1260,80 1320,130 Q1380,100 1440,120 L1440,200Z" fill="currentColor"/>
+    </svg>
+    <div class="footer-grid">
+      <div>
+        <img src="assets/logo.svg" alt="ORN'ELAGAGE" class="footer-logo">
+        <p>SAS ORN'ELAGAGE — Votre partenaire de confiance pour l'élagage, l'abattage et l'entretien paysager depuis plus de 30 ans à Flers et dans l'Orne.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Taille de haies</a></li>
+          <li><a href="#services">Élagage & Émondage</a></li>
+          <li><a href="#services">Abattage d'arbres</a></li>
+          <li><a href="#services">Débroussaillage</a></li>
+          <li><a href="#services">Broyage</a></li>
+          <li><a href="#services">Évacuation déchets</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#">Accueil</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#apropos">À propos</a></li>
+          <li><a href="articles.html">Articles</a></li>
+          <li><a href="#zones">Zones</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+33233655586">02 33 65 55 86</a></li>
+          <li><a href="mailto:ornelagage@gmail.com">ornelagage@gmail.com</a></li>
+          <li><a href="#">ZA Les Coudrettes, 61100 Flers</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2024 SAS ORN'ELAGAGE — Tous droits réservés</span>
+      <div class="footer-social">
+        <a href="https://www.facebook.com/Ornelagage" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 80));
+    const toggle = document.getElementById('menuToggle');
+    const nav = document.getElementById('nav');
+    toggle.addEventListener('click', () => { toggle.classList.toggle('active'); nav.classList.toggle('open'); });
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { toggle.classList.remove('active'); nav.classList.remove('open'); }));
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.08, rootMargin: '0px 0px -60px 0px' });
+    document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => obs.observe(el));
+    function handleSubmit(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const s = encodeURIComponent('Demande depuis le site - ' + (fd.get('demande') || 'Contact'));
+      const b = encodeURIComponent('Nom: ' + fd.get('nom') + '\nTéléphone: ' + fd.get('telephone') + '\nEmail: ' + fd.get('email') + '\nDemande: ' + fd.get('demande') + '\n\nMessage:\n' + fd.get('message'));
+      window.location.href = 'mailto:ornelagage@gmail.com?subject=' + s + '&body=' + b;
+    }
+  </script>
+</body>
+</html>

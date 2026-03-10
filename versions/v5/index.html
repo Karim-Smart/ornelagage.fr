@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ORN'ELAGAGE — Élagage, abattage et entretien d'espaces verts à Flers (61) en Normandie. Plus de 30 ans d'expérience.">
+<meta name="keywords" content="élagage, abattage, entretien jardins, Flers, Normandie, arboriste, débroussaillage">
+<title>ORN'ELAGAGE — Arboriste à Flers, Normandie</title>
+<style>
+/* ═══════════════════════════════════════════
+   ORN'ELAGAGE v5 — Japanese Minimalist / Zen
+   間 (Ma) — the beauty of emptiness
+   ═══════════════════════════════════════════ */
+
+/* --- Reset & Foundation --- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --black: #0a0a0a;
+  --green: #3d7a4a;
+  --green-dim: rgba(61, 122, 74, 0.4);
+  --text: #a8a8a0;
+  --text-light: #6b6b64;
+  --white: #e8e8e2;
+  --rule: rgba(61, 122, 74, 0.3);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--black);
+  color: var(--text);
+  font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 300;
+  line-height: 1.9;
+  letter-spacing: 0.02em;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--green-dim);
+  color: var(--white);
+}
+
+/* --- Typography --- */
+h1, h2, h3 {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-weight: 400;
+  color: var(--white);
+  letter-spacing: 0.08em;
+}
+
+h1 {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  line-height: 1.3;
+}
+
+h2 {
+  font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+  line-height: 1.4;
+  margin-bottom: 2rem;
+}
+
+h3 {
+  font-size: 1rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 300;
+}
+
+a {
+  color: var(--green);
+  text-decoration: none;
+  transition: color 0.6s ease;
+}
+
+a:hover {
+  color: var(--white);
+}
+
+/* --- Layout --- */
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+section {
+  padding: 8rem 0;
+}
+
+/* --- Horizontal Rule (the only decorator) --- */
+hr {
+  border: none;
+  height: 1px;
+  background: var(--rule);
+  margin: 0 auto;
+  max-width: 720px;
+}
+
+hr.short {
+  max-width: 60px;
+}
+
+hr.medium {
+  max-width: 200px;
+}
+
+/* --- Fade-in Animations --- */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 1.5s ease, transform 1.5s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* stagger children */
+.fade-in-delay-1 { transition-delay: 0.3s; }
+.fade-in-delay-2 { transition-delay: 0.6s; }
+.fade-in-delay-3 { transition-delay: 0.9s; }
+.fade-in-delay-4 { transition-delay: 1.2s; }
+
+/* --- Navigation (almost invisible) --- */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 1.5rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(-100%);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  background: linear-gradient(to bottom, rgba(10,10,10,0.95), transparent);
+}
+
+nav.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+nav .nav-logo {
+  height: 28px;
+  opacity: 0.7;
+  transition: opacity 0.6s ease;
+}
+
+nav .nav-logo:hover {
+  opacity: 1;
+}
+
+nav .nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+
+nav .nav-links a {
+  color: var(--text-light);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: color 0.6s ease;
+}
+
+nav .nav-links a:hover {
+  color: var(--white);
+}
+
+/* --- Hero --- */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 4rem 2rem;
+  position: relative;
+}
+
+.hero-logo {
+  width: 80px;
+  margin-bottom: 4rem;
+  opacity: 0;
+  animation: heroFadeIn 2.5s ease 0.5s forwards;
+}
+
+.hero h1 {
+  opacity: 0;
+  animation: heroFadeIn 2s ease 1s forwards;
+  margin-bottom: 2rem;
+}
+
+.hero .hero-sub {
+  font-size: 0.85rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  opacity: 0;
+  animation: heroFadeIn 2s ease 1.5s forwards;
+  margin-bottom: 1rem;
+}
+
+.hero .hero-line {
+  width: 40px;
+  height: 1px;
+  background: var(--green);
+  margin: 3rem auto;
+  opacity: 0;
+  animation: heroFadeIn 2s ease 2s forwards;
+}
+
+.hero .hero-location {
+  font-size: 0.8rem;
+  color: var(--text-light);
+  letter-spacing: 0.15em;
+  opacity: 0;
+  animation: heroFadeIn 2s ease 2.3s forwards;
+}
+
+.hero .scroll-hint {
+  position: absolute;
+  bottom: 3rem;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  animation: heroFadeIn 2s ease 3s forwards, gentleFloat 3s ease-in-out infinite 4s;
+}
+
+.hero .scroll-hint span {
+  display: block;
+  width: 1px;
+  height: 40px;
+  background: var(--green-dim);
+  margin: 0 auto;
+}
+
+@keyframes heroFadeIn {
+  to { opacity: 1; }
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(8px); }
+}
+
+/* --- Statement / Philosophy --- */
+.statement {
+  padding: 10rem 0;
+  text-align: center;
+}
+
+.statement p {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+  line-height: 2.2;
+  color: var(--text);
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+.statement .years {
+  display: block;
+  margin-top: 3rem;
+  font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+/* --- Image (single, large, breathing) --- */
+.image-block {
+  padding: 4rem 0;
+  text-align: center;
+}
+
+.image-block img {
+  width: 100%;
+  max-width: 720px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  border: 1px solid rgba(61, 122, 74, 0.15);
+  opacity: 0.9;
+  transition: opacity 1s ease;
+  aspect-ratio: 16/10;
+  object-fit: cover;
+}
+
+.image-block img:hover {
+  opacity: 1;
+}
+
+.image-block .image-caption {
+  margin-top: 1.5rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+/* --- Services (vertical menu style) --- */
+.services-list {
+  list-style: none;
+  padding: 0;
+}
+
+.services-list li {
+  padding: 1.4rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  transition: color 0.6s ease;
+  cursor: default;
+}
+
+.services-list li:first-child {
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.services-list li:hover {
+  color: var(--white);
+}
+
+.services-list .service-name {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+}
+
+.services-list .service-index {
+  font-size: 0.7rem;
+  color: var(--text-light);
+  letter-spacing: 0.15em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Zones (sparse grid) --- */
+.zones-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  list-style: none;
+  padding: 0;
+}
+
+.zones-list li {
+  flex: 0 0 50%;
+  padding: 0.7rem 0;
+  font-size: 0.85rem;
+  color: var(--text-light);
+  transition: color 0.6s ease;
+}
+
+.zones-list li:hover {
+  color: var(--white);
+}
+
+.zones-list li.siege {
+  color: var(--green);
+}
+
+/* --- Contact Form --- */
+.form-group {
+  margin-bottom: 2rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-bottom: 0.8rem;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--white);
+  font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 300;
+  font-size: 0.95rem;
+  padding: 0.8rem 0;
+  outline: none;
+  transition: border-color 0.6s ease;
+  letter-spacing: 0.02em;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--green);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.8;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: rgba(168, 168, 160, 0.3);
+}
+
+.btn-submit {
+  background: transparent;
+  color: var(--green);
+  border: 1px solid var(--green);
+  padding: 1rem 3rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.6s ease, color 0.6s ease;
+  font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 300;
+}
+
+.btn-submit:hover {
+  background: var(--green);
+  color: var(--black);
+}
+
+/* --- Info Block (address, hours) --- */
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  margin-top: 3rem;
+}
+
+.info-block h3 {
+  margin-bottom: 1.5rem;
+}
+
+.info-block p {
+  font-size: 0.85rem;
+  line-height: 2;
+  color: var(--text-light);
+}
+
+.info-block a {
+  color: var(--text);
+}
+
+.info-block a:hover {
+  color: var(--green);
+}
+
+/* --- Footer --- */
+footer {
+  padding: 6rem 0 3rem;
+  text-align: center;
+}
+
+footer .footer-logo {
+  width: 40px;
+  opacity: 0.4;
+  margin-bottom: 2rem;
+}
+
+footer p {
+  font-size: 0.7rem;
+  color: var(--text-light);
+  letter-spacing: 0.15em;
+  line-height: 2.4;
+}
+
+footer a {
+  color: var(--text-light);
+}
+
+footer a:hover {
+  color: var(--green);
+}
+
+footer .footer-sas {
+  margin-top: 2rem;
+  font-size: 0.65rem;
+  color: rgba(107, 107, 100, 0.5);
+}
+
+/* --- Spacing Utility --- */
+.space-xl { height: 8rem; }
+.space-lg { height: 5rem; }
+.space-md { height: 3rem; }
+
+/* --- Section Label --- */
+.section-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-bottom: 4rem;
+  opacity: 0.6;
+}
+
+/* --- Phone CTA (subtle) --- */
+.phone-cta {
+  display: inline-block;
+  margin-top: 3rem;
+  font-size: 1.1rem;
+  letter-spacing: 0.1em;
+  color: var(--white);
+  font-family: 'Georgia', 'Times New Roman', serif;
+}
+
+.phone-cta span {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  display: block;
+  margin-bottom: 0.5rem;
+  font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* --- Responsive --- */
+@media (max-width: 640px) {
+  section {
+    padding: 5rem 0;
+  }
+
+  .container {
+    padding: 0 1.5rem;
+  }
+
+  .statement {
+    padding: 6rem 0;
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  nav .nav-links {
+    gap: 1.5rem;
+  }
+
+  nav .nav-links a {
+    font-size: 0.65rem;
+  }
+
+  .zones-list li {
+    flex: 0 0 100%;
+  }
+
+  .hero {
+    min-height: 90vh;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     Navigation (appears on scroll)
+     ═══════════════════════════════════════ -->
+<nav id="mainNav">
+  <a href="#top">
+    <img src="../../assets/logo.svg" alt="ORN'ELAGAGE" class="nav-logo">
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#zones">Zones</a></li>
+    <li><a href="articles.html">Articles</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ═══════════════════════════════════════
+     Hero
+     ═══════════════════════════════════════ -->
+<section class="hero" id="top">
+  <img src="../../assets/logo.svg" alt="ORN'ELAGAGE" class="hero-logo">
+  <p class="hero-sub">Arboriste depuis plus de 30 ans</p>
+  <h1>ORN'ELAGAGE</h1>
+  <div class="hero-line"></div>
+  <p class="hero-location">Flers, Normandie — 61</p>
+  <div class="scroll-hint">
+    <span></span>
+  </div>
+</section>
+
+<hr class="short">
+
+<!-- ═══════════════════════════════════════
+     Statement
+     ═══════════════════════════════════════ -->
+<section class="statement fade-in">
+  <div class="container">
+    <p>
+      Depuis plus de trente ans, nous prenons soin des arbres
+      et des paysages de Normandie. Chaque intervention est pensée
+      avec respect — pour l'arbre, pour le terrain, pour ceux qui y vivent.
+    </p>
+    <span class="years">Fondée il y a 30 ans à Flers</span>
+  </div>
+</section>
+
+<hr>
+
+<!-- ═══════════════════════════════════════
+     Image — Élagage
+     ═══════════════════════════════════════ -->
+<div class="image-block fade-in">
+  <div class="container">
+    <img src="../../assets/images/elagage1.jpg" alt="Élagage professionnel en Normandie" loading="lazy">
+    <p class="image-caption">Élagage en hauteur</p>
+  </div>
+</div>
+
+<div class="space-xl"></div>
+
+<!-- ═══════════════════════════════════════
+     Services
+     ═══════════════════════════════════════ -->
+<section id="services">
+  <div class="container">
+    <p class="section-label fade-in">Services</p>
+    <h2 class="fade-in">Ce que nous faisons</h2>
+    <ul class="services-list">
+      <li class="fade-in">
+        <span class="service-name">Taille de haies</span>
+        <span class="service-index">01</span>
+      </li>
+      <li class="fade-in fade-in-delay-1">
+        <span class="service-name">Élagage &amp; Émondage</span>
+        <span class="service-index">02</span>
+      </li>
+      <li class="fade-in fade-in-delay-1">
+        <span class="service-name">Abattage d'arbres</span>
+        <span class="service-index">03</span>
+      </li>
+      <li class="fade-in fade-in-delay-2">
+        <span class="service-name">Débroussaillage</span>
+        <span class="service-index">04</span>
+      </li>
+      <li class="fade-in fade-in-delay-2">
+        <span class="service-name">Entretien de jardins</span>
+        <span class="service-index">05</span>
+      </li>
+      <li class="fade-in fade-in-delay-3">
+        <span class="service-name">Broyage</span>
+        <span class="service-index">06</span>
+      </li>
+      <li class="fade-in fade-in-delay-3">
+        <span class="service-name">Évacuation déchets verts</span>
+        <span class="service-index">07</span>
+      </li>
+      <li class="fade-in fade-in-delay-4">
+        <span class="service-name">Entretien de terrains</span>
+        <span class="service-index">08</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<hr>
+
+<!-- ═══════════════════════════════════════
+     Image — Forêt
+     ═══════════════════════════════════════ -->
+<div class="image-block fade-in">
+  <div class="container">
+    <img src="../../assets/images/foret1.jpg" alt="Forêt normande" loading="lazy">
+    <p class="image-caption">Normandie</p>
+  </div>
+</div>
+
+<div class="space-xl"></div>
+
+<!-- ═══════════════════════════════════════
+     Image — Arbre
+     ═══════════════════════════════════════ -->
+<div class="image-block fade-in">
+  <div class="container">
+    <img src="../../assets/images/arbre1.jpg" alt="Arbre majestueux" loading="lazy">
+    <p class="image-caption">Chaque arbre mérite attention</p>
+  </div>
+</div>
+
+<hr>
+
+<!-- ═══════════════════════════════════════
+     Zones d'intervention
+     ═══════════════════════════════════════ -->
+<section id="zones">
+  <div class="container">
+    <p class="section-label fade-in">Zones d'intervention</p>
+    <h2 class="fade-in">Où nous intervenons</h2>
+    <ul class="zones-list fade-in">
+      <li class="siege">Flers — siège</li>
+      <li>Condé-en-Normandie</li>
+      <li>Vire-Normandie</li>
+      <li>Bagnoles-de-l'Orne</li>
+      <li>Sées</li>
+      <li>Domfront en Poiraie</li>
+      <li>Mayenne</li>
+      <li>Mortain-Bocage</li>
+      <li>Barenton</li>
+      <li>Saint-Lô</li>
+      <li>Argentan</li>
+    </ul>
+  </div>
+</section>
+
+<hr>
+
+<!-- ═══════════════════════════════════════
+     Image — Débroussaillage
+     ═══════════════════════════════════════ -->
+<div class="image-block fade-in">
+  <div class="container">
+    <img src="../../assets/images/debroussaillage.jpg" alt="Débroussaillage professionnel" loading="lazy">
+    <p class="image-caption">Débroussaillage</p>
+  </div>
+</div>
+
+<div class="space-xl"></div>
+
+<!-- ═══════════════════════════════════════
+     Image — Entretien
+     ═══════════════════════════════════════ -->
+<div class="image-block fade-in">
+  <div class="container">
+    <img src="../../assets/images/entretien1.jpg" alt="Entretien de jardin" loading="lazy">
+    <p class="image-caption">Entretien soigné</p>
+  </div>
+</div>
+
+<hr>
+
+<!-- ═══════════════════════════════════════
+     Contact
+     ═══════════════════════════════════════ -->
+<section id="contact">
+  <div class="container">
+    <p class="section-label fade-in">Contact</p>
+    <h2 class="fade-in">Parlons de votre projet</h2>
+
+    <div class="space-md"></div>
+
+    <form class="fade-in" action="mailto:ornelagage@gmail.com" method="POST" enctype="text/plain">
+      <div class="form-group">
+        <label for="name">Nom</label>
+        <input type="text" id="name" name="name" placeholder="Votre nom" required>
+      </div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="votre@email.fr" required>
+      </div>
+      <div class="form-group">
+        <label for="phone">Téléphone</label>
+        <input type="tel" id="phone" name="phone" placeholder="06 00 00 00 00">
+      </div>
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" placeholder="Décrivez votre besoin..." required></textarea>
+      </div>
+      <button type="submit" class="btn-submit">Envoyer</button>
+    </form>
+
+    <div class="space-xl"></div>
+
+    <div class="phone-cta fade-in">
+      <span>Ou appelez-nous directement</span>
+      <a href="tel:+33233655586">02 33 65 55 86</a>
+    </div>
+
+    <div class="space-xl"></div>
+
+    <hr class="short">
+
+    <div class="space-lg"></div>
+
+    <div class="info-grid fade-in">
+      <div class="info-block">
+        <h3>Adresse</h3>
+        <p>
+          ZA Les Coudrettes<br>
+          364 Rue René Prieur<br>
+          61100 Flers
+        </p>
+      </div>
+      <div class="info-block">
+        <h3>Horaires</h3>
+        <p>
+          Lundi — Vendredi<br>
+          09h00 — 12h00<br>
+          13h30 — 17h30
+        </p>
+      </div>
+      <div class="info-block">
+        <h3>Email</h3>
+        <p>
+          <a href="mailto:ornelagage@gmail.com">ornelagage@gmail.com</a>
+        </p>
+      </div>
+      <div class="info-block">
+        <h3>Téléphone</h3>
+        <p>
+          <a href="tel:+33233655586">02 33 65 55 86</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr>
+
+<!-- ═══════════════════════════════════════
+     Image — Paysage
+     ═══════════════════════════════════════ -->
+<div class="image-block fade-in">
+  <div class="container">
+    <img src="../../assets/images/paysage1.jpg" alt="Paysage normand" loading="lazy">
+    <p class="image-caption">Bocage normand</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     Footer
+     ═══════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <img src="../../assets/logo.svg" alt="ORN'ELAGAGE" class="footer-logo">
+    <p>
+      <a href="https://www.facebook.com/Ornelagage" target="_blank" rel="noopener">Facebook</a>
+      &nbsp;&nbsp;&middot;&nbsp;&nbsp;
+      <a href="mailto:ornelagage@gmail.com">Email</a>
+      &nbsp;&nbsp;&middot;&nbsp;&nbsp;
+      <a href="tel:+33233655586">02 33 65 55 86</a>
+    </p>
+    <p class="footer-sas">ORN'ELAGAGE SAS — 61100 Flers, France</p>
+  </div>
+</footer>
+
+<div class="space-lg"></div>
+
+<!-- ═══════════════════════════════════════
+     Scripts
+     ═══════════════════════════════════════ -->
+<script>
+(function() {
+  'use strict';
+
+  // --- Navigation: show on scroll ---
+  var nav = document.getElementById('mainNav');
+  var lastScroll = 0;
+  var threshold = 200;
+
+  window.addEventListener('scroll', function() {
+    var current = window.pageYOffset;
+    if (current > threshold) {
+      nav.classList.add('show');
+    } else {
+      nav.classList.remove('show');
+    }
+    lastScroll = current;
+  }, { passive: true });
+
+  // --- Fade-in on scroll (IntersectionObserver) ---
+  var fadeElements = document.querySelectorAll('.fade-in');
+
+  if ('IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.15,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    fadeElements.forEach(function(el) {
+      observer.observe(el);
+    });
+  } else {
+    // Fallback: show all immediately
+    fadeElements.forEach(function(el) {
+      el.classList.add('visible');
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

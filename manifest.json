@@ -1,0 +1,10 @@
+{
+  "name": "ORN'ELAGAGE - Élagage à Flers",
+  "short_name": "ORN'ELAGAGE",
+  "description": "Spécialiste de l'élagage et entretien d'espaces verts à Flers (61)",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050a05",
+  "theme_color": "#39ff14",
+  "icons": [{"src": "favicon.svg", "sizes": "any", "type": "image/svg+xml"}]
+}
